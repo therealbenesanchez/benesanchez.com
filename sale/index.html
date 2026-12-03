@@ -366,7 +366,7 @@ document.getElementById("send").onclick = async () => {
 
   const t = totals();
   const itemLines = t.lines.map(l => `${l.q} x ${l.it.name} = ${peso(l.price)}${l.price < l.list ? ` (list ${peso(l.list)})` : ""}`);
-  if (t.glasses) itemLines.push(`${t.glasses} x large glass (free with Switch)`);
+  if (t.glasses) itemLines.push(`${t.glasses} x dirty latte glass (free with Switch)`);
   if (t.discountOn) itemLines.push(`${D.percent}% off for ${D.minItems}+ items applied`);
   const message = [
     "GEAR SALE RESERVATION", ...itemLines, `TOTAL: ${peso(t.total)}`, "",
