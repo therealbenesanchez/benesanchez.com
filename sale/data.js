@@ -204,7 +204,7 @@ window.SALE = {
       "cond": "Great condition",
       "glass": false,
       "hidden": false,
-      "reserved": false
+      "reserved": true
     },
     {
       "id": "switchc",
