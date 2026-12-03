@@ -8,7 +8,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#e2e1dc">
+<meta name="theme-color" content="#CFDCE2">
 <meta name="description" content="Pre-loved coffee gear from a Philippine National Brewers Cup Champion's bar: kettles, scales, drippers, cups, plus a few pieces of furniture. Metro Manila meetup or Lalamove.">
 <meta property="og:title" content="Gear Sale · Bene Sanchez">
 <meta property="og:description" content="Pre-loved coffee gear from a National Brewers Cup Champion's bar. Reserve online, pay on meetup.">
@@ -16,16 +16,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
 <style>
-/* Same paper-grey, ink and rust as the home page and /consult. */
+/* Sale palette: light blue paper + coffee-brown accent ink, body text #2C2C2A (same family as Bene's paper + accent palettes). */
 :root {
-  --ground: #e2e1dc;
-  --surface: #eae9e5;
-  --raised: #f2f1ed;
-  --line: #c9c6be;
-  --ink: #2a2c2e;
-  --muted: #6e6a64;
-  --paper: #f2f1ed;
-  --rust: #c2622d;
+  --ground: #CFDCE2;
+  --surface: #C4D3DA;
+  --raised: #E2EAEE;
+  --line: #A8BAC3;
+  --ink: #2C2C2A;
+  --muted: #56626A;
+  --paper: #EEF3F5;
+  --rust: #6B3A1E;
   --font: "Public Sans", "Helvetica Neue", Arial, sans-serif;
   color-scheme: light;
 }
@@ -56,7 +56,7 @@ h1 { font-weight: 400; font-size: clamp(44px, 7vw, 88px); line-height: .95; lett
   border: 1px solid var(--line); background: var(--raised); border-radius: 999px; padding: 8px 16px; cursor: pointer;
   font-size: 13px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase;
 }
-.chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.chip[aria-pressed="true"] { background: var(--rust); color: var(--paper); border-color: var(--rust); }
 .chip:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
@@ -70,11 +70,11 @@ h1 { font-weight: 400; font-size: clamp(44px, 7vw, 88px); line-height: .95; lett
 .pic { position: relative; aspect-ratio: 4 / 3; background: var(--surface); border-bottom: 1px solid var(--line); }
 .pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .pic .ph { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 20px; color: var(--muted); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
-.pic .ph b { display: block; font-size: 30px; letter-spacing: -.03em; text-transform: none; color: var(--line); font-weight: 600; margin-bottom: 4px; }
-.badge { position: absolute; top: 10px; left: 10px; background: var(--ink); color: var(--paper); font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 5px 9px; border-radius: 3px; }
+.pic .ph b { display: block; font-size: 30px; letter-spacing: -.03em; text-transform: none; color: #A9998A; font-weight: 600; margin-bottom: 4px; }
+.badge { position: absolute; top: 10px; left: 10px; background: var(--rust); color: var(--paper); font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 5px 9px; border-radius: 3px; }
 .badge.gift { background: var(--rust); }
 .body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-.cat { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.cat { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--rust); font-weight: 600; }
 .card h2 { font-size: 19px; font-weight: 500; letter-spacing: -.02em; line-height: 1.2; margin: 0; }
 .price { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 .price b { font-size: 22px; font-weight: 600; letter-spacing: -.02em; }
@@ -83,13 +83,13 @@ h1 { font-weight: 400; font-size: clamp(44px, 7vw, 88px); line-height: .95; lett
 .desc { font-size: 14px; color: #48494a; margin: 0; }
 .cond { font-size: 13px; color: var(--muted); margin: 0; }
 .cond b { color: var(--ink); font-weight: 500; }
-.perk { font-size: 13px; background: #f6e6dc; border-radius: 4px; padding: 6px 9px; margin: 0; }
+.perk { font-size: 13px; background: #E9DCCB; border-radius: 4px; padding: 6px 9px; margin: 0; }
 .actions { margin-top: auto; padding-top: 8px; display: flex; gap: 8px; align-items: center; }
 .add {
-  flex: 1; padding: 12px 14px; border-radius: 4px; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); cursor: pointer;
+  flex: 1; padding: 12px 14px; border-radius: 4px; border: 1px solid var(--rust); background: var(--rust); color: var(--paper); cursor: pointer;
   font-size: 13px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase;
 }
-.add.in { background: transparent; color: var(--ink); }
+.add.in { background: transparent; color: var(--rust); }
 .add:disabled { cursor: default; background: transparent; color: var(--muted); border-color: var(--line); }
 .add:focus-visible, .step button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .step { display: flex; align-items: center; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); }
@@ -99,17 +99,17 @@ h1 { font-weight: 400; font-size: clamp(44px, 7vw, 88px); line-height: .95; lett
 
 /* bottom bar */
 .bar {
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; background: var(--ink); color: var(--paper);
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; background: var(--rust); color: var(--paper);
   display: flex; justify-content: space-between; align-items: center; gap: 16px;
   padding: 14px clamp(16px, 5vw, 48px); animation: slide .25s ease both;
 }
 @keyframes slide { from { transform: translateY(100%); } }
 .bar .sum { font-size: 15px; }
 .bar .sum b { font-size: 20px; letter-spacing: -.02em; }
-.bar .save { display: block; font-size: 12px; color: #e9b99c; }
+.bar .save { display: block; font-size: 12px; color: #F0D9BF; }
 .promo { display: inline-flex; align-items: center; gap: 10px; margin: 22px 0 0; padding: 10px 16px; border-radius: 4px; background: var(--rust); color: var(--paper); font-weight: 600; font-size: 15px; }
 .lines .disc { color: var(--rust); }
-.bar button { background: var(--paper); color: var(--ink); border: 0; border-radius: 4px; padding: 13px 22px; cursor: pointer; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.bar button { background: var(--paper); color: var(--rust); border: 0; border-radius: 4px; padding: 13px 22px; cursor: pointer; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
 
 /* sheet */
 .scrim { position: fixed; inset: 0; background: rgba(42,44,46,.35); z-index: 9; animation: fade .2s ease both; }
@@ -138,7 +138,7 @@ h1 { font-weight: 400; font-size: clamp(44px, 7vw, 88px); line-height: .95; lett
 .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .hp { position: absolute; left: -9999px; }
 .fine { font-size: 13px; color: var(--muted); margin: 4px 0 16px; }
-.send { width: 100%; padding: 16px; border-radius: 4px; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); cursor: pointer; font-size: 14px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
+.send { width: 100%; padding: 16px; border-radius: 4px; border: 1px solid var(--rust); background: var(--rust); color: var(--paper); cursor: pointer; font-size: 14px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
 .send:disabled { opacity: .6; cursor: default; }
 .err { color: #a3361b; font-size: 14px; min-height: 1.2em; margin: 0 0 10px; }
 .done p { margin: 0 0 12px; }
