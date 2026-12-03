@@ -299,15 +299,15 @@ window.SALE = {
       "id": "mhrise",
       "cat": "Games",
       "name": "Monster Hunter Rise (Nintendo Switch)",
-      "price": 900,
+      "price": 700,
       "qty": 1,
       "bundle": null,
       "sold": false,
       "glass": false,
       "img": "",
       "perk": "",
-      "desc": "Capcom's fast, free-flowing Monster Hunter built for the Switch: Wirebug movement, Palamute riding and online co-op hunts for up to 4. Physical game cartridge.",
-      "cond": "Works perfectly"
+      "desc": "Capcom's fast, free-flowing Monster Hunter built for the Switch: Wirebug movement, Palamute riding and online co-op hunts for up to 4. Physical game cartridge with case.",
+      "cond": "Works perfectly. Comes with the original case."
     },
     {
       "id": "sofa",
