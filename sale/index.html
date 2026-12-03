@@ -217,7 +217,8 @@ footer { max-width: 1160px; margin: 0 auto; padding: 0 clamp(16px, 5vw, 48px) 32
 <script src="data.js"></script>
 <script>
 // Content lives in data.js (edit it with the Gear Sale Editor). This file is just the machinery.
-// Same Apps Script endpoint as /consult. Reservations arrive with service = "Gear sale". Set to "" to preview without sending.
+// Gear-sale Apps Script web app URL (ends in /exec). Until it's set up, this points at the /consult script,
+// which still emails reservations as "New inquiry · Gear sale". Set to "" to preview without sending.
 const ENDPOINT = "https://script.google.com/macros/s/AKfycbxSPWLa9gLJta5vWLTnsZkGEsl8zJxYn0AZz9Ul00uO5SEnzO6LJChvmXG3ucNnUdLbLQ/exec";
 
 const { copy: C, items: ITEMS, discount: D } = window.SALE;
@@ -376,7 +377,11 @@ document.getElementById("send").onclick = async () => {
   ].join("\n");
 
   const p = { submitted_at: new Date().toISOString(), service: "Gear sale", level: "",
-    name: v("r_name"), email: v("r_email"), message, website: document.getElementById("website").value };
+    name: v("r_name"), email: v("r_email"), message, website: document.getElementById("website").value,
+    // structured fields for the gear-sale script (the old consult script ignores these)
+    mobile: v("r_mobile"), handoff: v("r_handoff"), area: v("r_area"), note: v("r_note"),
+    items: JSON.stringify(t.lines.map(l => ({ id: l.it.id, name: l.it.name, qty: l.q, price: l.price, list: l.list }))),
+    total: t.total, savings: t.save, discount: t.discountOn ? "1" : "", glasses: t.glasses || "" };
   const btn = document.getElementById("send");
   sending = true; btn.disabled = true; btn.textContent = C.sendingButton;
   try {
