@@ -9,8 +9,8 @@ window.SALE = {
     "pageTitle": "Gear Sale · Bene Sanchez",
     "metaDescription": "Pre-loved coffee gear from a Philippine National Brewers Cup Champion's bar: kettles, scales, drippers, cups, plus a few pieces of furniture. Metro Manila meetup or Lalamove.",
     "headerTag": "Gear sale",
-    "headline": "Clearing out the bar.",
-    "lede": "Pre-loved coffee gear from my home bar: kettles, scales, drippers, cups and servers I've brewed and competed with. Plus a couple of pieces of furniture. Everything works and has been well looked after.",
+    "headline": "Clearing Out Sale",
+    "lede": "Pre-loved coffee gear (and some other items of interest): kettles, scales, drippers, cups and servers I've brewed and competed with, among other things. Help me find a new home for them!",
     "steps": [
       "Pick what you want",
       "Reserve it here",
