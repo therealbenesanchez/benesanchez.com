@@ -68,6 +68,7 @@ h1 { color: var(--rust); font-weight: 400; font-size: clamp(44px, 7vw, 88px); li
 }
 .card:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(42,44,46,.10); }
 .card.sold { opacity: .55; }
+.card.reserved .pic { opacity: .7; }
 .card.sold:hover { transform: none; box-shadow: none; }
 .pic { position: relative; aspect-ratio: 4 / 3; background: var(--surface); border-bottom: 1px solid var(--line); }
 .pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -276,12 +277,13 @@ function renderFilters() {
 function renderGrid() {
   grid.innerHTML = "";
   ITEMS.filter(i => filter === null || i.cat === filter)
-    .sort((a, b) => (a.sold === true) - (b.sold === true))
+    .sort((a, b) => (!!a.sold - !!b.sold) || (!!a.reserved - !!b.reserved))
     .forEach(it => {
       const q = cart[it.id] || 0;
       const card = document.createElement("article");
-      card.className = "card" + (it.sold ? " sold" : "");
+      card.className = "card" + (it.sold ? " sold" : it.reserved ? " reserved" : "");
       const badge = it.sold ? `<span class="badge">${esc(C.soldBadge)}</span>`
+        : it.reserved ? `<span class="badge">${esc(C.reservedBadge || "Reserved")}</span>`
         : it.glass ? `<span class="badge gift">${esc(C.freeGlassBadge)}</span>`
         : it.qty > 1 ? `<span class="badge">${esc(fill(C.available, { n: it.qty }))}</span>` : "";
       card.innerHTML = `
@@ -296,12 +298,14 @@ function renderGrid() {
           ${it.bundle ? `<div class="bundle">${esc(fill(C.bundle, { n: it.bundle.qty, price: peso(it.bundle.price) }))}</div>` : ""}
           <p class="desc">${esc(it.desc)}</p>
           <p class="cond"><b>${esc(C.conditionLabel)}</b> ${esc(it.cond)}</p>
-          ${it.perk && !it.sold ? `<p class="perk">🎁 ${esc(it.perk)}</p>` : ""}
+          ${it.perk && !it.sold && !it.reserved ? `<p class="perk">🎁 ${esc(it.perk)}</p>` : ""}
           <div class="actions"></div>
         </div>`;
       const act = card.querySelector(".actions");
       if (it.sold) {
         act.innerHTML = `<button class="add" disabled>${esc(C.soldButton)}</button>`;
+      } else if (it.reserved) {
+        act.innerHTML = `<button class="add" disabled>${esc(C.reservedButton || "Reserved")}</button>`;
       } else if (q && it.qty > 1) {
         act.innerHTML = `<div class="step"><button type="button" aria-label="One less">−</button><output aria-live="polite">${q}</output><button type="button" aria-label="One more" ${q >= it.qty ? "disabled" : ""}>+</button></div><button type="button" class="add in">${esc(C.removeButton)}</button>`;
         const [minus, plus] = act.querySelectorAll(".step button");
