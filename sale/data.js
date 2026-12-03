@@ -85,7 +85,7 @@ window.SALE = {
       "id": "v63",
       "cat": "Grinders",
       "name": "Bentwood Vertical 63 grinder",
-      "price": 72000,
+      "price": 85000,
       "qty": 1,
       "bundle": null,
       "sold": false,
