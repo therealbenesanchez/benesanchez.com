@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gear Sale · Bene Sanchez</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#e2e1dc">
+<meta name="description" content="Pre-loved coffee gear from a Philippine National Brewers Cup Champion's bar: kettles, scales, drippers, cups, plus a few pieces of furniture. Metro Manila meetup or Lalamove.">
+<meta property="og:title" content="Gear Sale · Bene Sanchez">
+<meta property="og:description" content="Pre-loved coffee gear from a National Brewers Cup Champion's bar. Reserve online, pay on meetup.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+<style>
+/* Same paper-grey, ink and rust as the home page and /consult. */
+:root {
+  --ground: #e2e1dc;
+  --surface: #eae9e5;
+  --raised: #f2f1ed;
+  --line: #c9c6be;
+  --ink: #2a2c2e;
+  --muted: #6e6a64;
+  --paper: #f2f1ed;
+  --rust: #c2622d;
+  --font: "Public Sans", "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body { background: var(--ground); color: var(--ink); font: 400 16px/1.5 var(--font); -webkit-font-smoothing: antialiased; padding-bottom: 96px; }
+[hidden] { display: none !important; }
+button { font: inherit; color: inherit; }
+
+header {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  padding: 22px clamp(16px, 5vw, 48px);
+  font-weight: 500; font-size: 14px; letter-spacing: .08em; text-transform: uppercase;
+}
+.home-link { color: inherit; text-decoration: none; }
+.home-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+header .tag { color: var(--muted); }
+
+main { max-width: 1160px; margin: 0 auto; padding: clamp(8px, 3vh, 28px) clamp(16px, 5vw, 48px) 48px; }
+.intro { max-width: 760px; margin-bottom: 32px; }
+h1 { font-weight: 400; font-size: clamp(44px, 7vw, 88px); line-height: .95; letter-spacing: -.05em; margin: 0 0 18px; }
+.lede { font-size: 18px; margin: 0 0 18px; max-width: 60ch; }
+.how { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0; padding: 0; list-style: none; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.how li::before { content: "→ "; color: var(--rust); }
+
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; }
+.chip {
+  border: 1px solid var(--line); background: var(--raised); border-radius: 999px; padding: 8px 16px; cursor: pointer;
+  font-size: 13px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase;
+}
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.chip:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+.card {
+  display: flex; flex-direction: column; background: var(--raised); border: 1px solid var(--line); border-radius: 8px; overflow: hidden;
+  transition: transform .18s cubic-bezier(.2,.8,.3,1), box-shadow .18s ease;
+}
+.card:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(42,44,46,.10); }
+.card.sold { opacity: .55; }
+.card.sold:hover { transform: none; box-shadow: none; }
+.pic { position: relative; aspect-ratio: 4 / 3; background: var(--surface); border-bottom: 1px solid var(--line); }
+.pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pic .ph { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 20px; color: var(--muted); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+.pic .ph b { display: block; font-size: 30px; letter-spacing: -.03em; text-transform: none; color: var(--line); font-weight: 600; margin-bottom: 4px; }
+.badge { position: absolute; top: 10px; left: 10px; background: var(--ink); color: var(--paper); font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 5px 9px; border-radius: 3px; }
+.badge.gift { background: var(--rust); }
+.body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.cat { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.card h2 { font-size: 19px; font-weight: 500; letter-spacing: -.02em; line-height: 1.2; margin: 0; }
+.price { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.price b { font-size: 22px; font-weight: 600; letter-spacing: -.02em; }
+.price span { font-size: 13px; color: var(--muted); }
+.bundle { font-size: 13px; color: var(--rust); font-weight: 600; }
+.desc { font-size: 14px; color: #48494a; margin: 0; }
+.cond { font-size: 13px; color: var(--muted); margin: 0; }
+.cond b { color: var(--ink); font-weight: 500; }
+.perk { font-size: 13px; background: #f6e6dc; border-radius: 4px; padding: 6px 9px; margin: 0; }
+.actions { margin-top: auto; padding-top: 8px; display: flex; gap: 8px; align-items: center; }
+.add {
+  flex: 1; padding: 12px 14px; border-radius: 4px; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); cursor: pointer;
+  font-size: 13px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase;
+}
+.add.in { background: transparent; color: var(--ink); }
+.add:disabled { cursor: default; background: transparent; color: var(--muted); border-color: var(--line); }
+.add:focus-visible, .step button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.step { display: flex; align-items: center; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); }
+.step button { width: 34px; height: 42px; border: 0; background: none; cursor: pointer; font-size: 18px; }
+.step button:disabled { color: var(--line); cursor: default; }
+.step output { min-width: 22px; text-align: center; font-variant-numeric: tabular-nums; font-weight: 600; }
+
+/* bottom bar */
+.bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; background: var(--ink); color: var(--paper);
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  padding: 14px clamp(16px, 5vw, 48px); animation: slide .25s ease both;
+}
+@keyframes slide { from { transform: translateY(100%); } }
+.bar .sum { font-size: 15px; }
+.bar .sum b { font-size: 20px; letter-spacing: -.02em; }
+.bar .save { display: block; font-size: 12px; color: #e9b99c; }
+.bar button { background: var(--paper); color: var(--ink); border: 0; border-radius: 4px; padding: 13px 22px; cursor: pointer; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+
+/* sheet */
+.scrim { position: fixed; inset: 0; background: rgba(42,44,46,.35); z-index: 9; animation: fade .2s ease both; }
+.sheet {
+  position: fixed; left: 50%; bottom: 0; transform: translateX(-50%); z-index: 10;
+  width: min(640px, 100%); max-height: 92vh; overflow-y: auto;
+  background: var(--raised); border: 1px solid var(--line); border-bottom: 0; border-radius: 16px 16px 0 0;
+  padding: 26px clamp(20px, 5vw, 36px) 32px; animation: up .28s ease both;
+}
+@keyframes up { from { transform: translate(-50%, 30px); opacity: 0; } to { transform: translate(-50%, 0); opacity: 1; } }
+@keyframes fade { from { opacity: 0; } }
+.sheet-head { display: flex; justify-content: space-between; align-items: start; gap: 16px; margin-bottom: 12px; }
+.sheet h2 { margin: 0; font-weight: 400; font-size: clamp(28px, 4vw, 38px); letter-spacing: -.035em; }
+.close { flex: none; width: 36px; height: 36px; border-radius: 4px; cursor: pointer; background: var(--surface); border: 1px solid var(--line); font-size: 18px; }
+.lines { list-style: none; margin: 0 0 6px; padding: 0 0 12px; border-bottom: 1px solid var(--line); font-size: 15px; }
+.lines li { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; }
+.lines .free { color: var(--rust); font-size: 13px; }
+.total { display: flex; justify-content: space-between; font-weight: 600; font-size: 17px; padding: 8px 0 18px; }
+.field { display: grid; gap: 6px; margin-bottom: 14px; }
+.field label { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.field input, .field textarea, .field select {
+  font: 400 16px var(--font); color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 4px; padding: 12px 13px; width: 100%;
+}
+.field textarea { min-height: 84px; resize: vertical; }
+.field input:focus, .field textarea:focus, .field select:focus { outline: 2px solid var(--ink); outline-offset: 0; border-color: var(--ink); }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.hp { position: absolute; left: -9999px; }
+.fine { font-size: 13px; color: var(--muted); margin: 4px 0 16px; }
+.send { width: 100%; padding: 16px; border-radius: 4px; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); cursor: pointer; font-size: 14px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
+.send:disabled { opacity: .6; cursor: default; }
+.err { color: #a3361b; font-size: 14px; min-height: 1.2em; margin: 0 0 10px; }
+.done p { margin: 0 0 12px; }
+
+footer { max-width: 1160px; margin: 0 auto; padding: 0 clamp(16px, 5vw, 48px) 32px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+@media (max-width: 560px) {
+  .row { grid-template-columns: 1fr; }
+  .bar button { padding: 12px 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card, .bar, .sheet, .scrim { transition: none !important; animation: none !important; }
+  .card:hover { transform: none; }
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="home-link" href="/">Bene Sanchez</a>
+  <span class="tag">Gear sale</span>
+</header>
+
+<main>
+  <section class="intro">
+    <h1>Clearing out the bar.</h1>
+    <p class="lede">Pre-loved coffee gear from my home bar: kettles, scales, drippers, cups and servers I've brewed and competed with. Plus a couple of pieces of furniture. Everything works and has been well looked after.</p>
+    <ul class="how">
+      <li>Pick what you want</li>
+      <li>Reserve it here</li>
+      <li>I'll message you to confirm</li>
+      <li>Pay cash or GCash on meetup</li>
+    </ul>
+  </section>
+
+  <div class="filters" id="filters" role="group" aria-label="Filter by category"></div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer>© Bene Sanchez · Metro Manila meetup, or Lalamove/Grab at buyer's cost</footer>
+
+<div class="bar" id="bar" hidden>
+  <div class="sum"><span id="barCount"></span> · <b id="barTotal"></b><span class="save" id="barSave"></span></div>
+  <button type="button" id="openReserve">Reserve</button>
+</div>
+
+<div class="scrim" id="scrim" hidden></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+  <div class="sheet-head">
+    <h2 id="sheetTitle">Reserve these</h2>
+    <button type="button" class="close" id="closeSheet" aria-label="Close">✕</button>
+  </div>
+  <div id="reserveForm">
+    <ul class="lines" id="lines"></ul>
+    <div class="total"><span>Total</span><span id="sheetTotal"></span></div>
+    <div class="hp" aria-hidden="true"><label for="website">Website</label><input type="text" id="website" tabindex="-1" autocomplete="off"></div>
+    <div class="field"><label for="r_name">Your name</label><input id="r_name" autocomplete="name"></div>
+    <div class="row">
+      <div class="field"><label for="r_mobile">Mobile / Viber</label><input id="r_mobile" type="tel" autocomplete="tel" placeholder="09xx xxx xxxx"></div>
+      <div class="field"><label for="r_email">Email</label><input id="r_email" type="email" autocomplete="email"></div>
+    </div>
+    <div class="row">
+      <div class="field"><label for="r_handoff">How to get it</label>
+        <select id="r_handoff"><option>Meetup</option><option>Lalamove / Grab (I'll pay delivery)</option><option>Pickup</option></select>
+      </div>
+      <div class="field"><label for="r_area">Your area</label><input id="r_area" placeholder="e.g. Pasig, QC, Makati"></div>
+    </div>
+    <div class="field"><label for="r_note">Anything else? (optional)</label><textarea id="r_note" placeholder="Questions, preferred meetup time, extra photos you'd like to see…"></textarea></div>
+    <p class="fine">Nothing is charged here. A reservation holds the item for 48 hours while we arrange payment and meetup. First confirmed, first served.</p>
+    <p class="err" id="err" role="alert"></p>
+    <button type="button" class="send" id="send">Send reservation</button>
+  </div>
+  <div class="done" id="done" hidden>
+    <p><b>Got it, thank you!</b></p>
+    <p>I'll message you at <b id="doneContact"></b> within the day to confirm availability and set up payment and meetup.</p>
+    <p class="fine" id="preview" hidden>Preview mode: no endpoint set, so nothing was sent.</p>
+    <button type="button" class="send" id="doneClose">Back to the sale</button>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   EDIT HERE to update the sale.
+   - Mark something sold:  sold: true
+   - Fewer left:           change qty
+   - Add a photo:          put the file in /sale/img/ and set img: "img/filename.jpg"
+   - bundle: price when someone takes all of them
+   ============================================================ */
+const ITEMS = [
+  { id: "duo", cat: "Scales", name: "Timemore Black Mirror DUO scale", price: 6000, qty: 3, bundle: { qty: 3, price: 16500 },
+    desc: "Dual sensors read your coffee bed and pour water at the same time, so you see your brew ratio live. 0.1g precision, timer, flow rate, dripper stand included. USB-C, no app needed.",
+    cond: "Tested and working", img: null },
+  { id: "fishx", cat: "Kettles", name: "Timemore Fish Pro X kettle", price: 7500, qty: 1,
+    desc: "Timemore's flagship pour-over kettle. Holds temp within ±0.5°C, 40–98°C in 0.5° steps, 900ml, competition-style spout. 220V.",
+    cond: "About 1 year old, good condition", img: null },
+  { id: "stagg", cat: "Kettles", name: "Fellow Stagg EKG (original)", price: 5500, qty: 2, bundle: { qty: 2, price: 9500 },
+    desc: "0.9L gooseneck with variable temp, hold mode and brew stopwatch. 220V, kettle + base.",
+    cond: "Fairly used with visible wear. Heats accurately and works perfectly.", img: null },
+  { id: "mk", cat: "Cups & servers", name: "MK Studio Mix Wave S sensory cup (orange)", price: 2500, qty: 3, bundle: { qty: 3, price: 7000 },
+    desc: "Handmade porcelain from MK Studio, Copenhagen. Wave form and mixed glaze make every piece one of a kind, and the shape directs aroma to your nose.",
+    cond: "Superb, like new. No original box.", img: null },
+  { id: "magnolia", cat: "Cups & servers", name: "Magnolia Mountain medium tumbler", price: 2800, qty: 1,
+    desc: "Hand-formed from Japanese porcelain by Australian studio Magnolia Mountain. Their pieces sell out fast. About 350ml.",
+    cond: "Great condition", img: null },
+  { id: "orea", cat: "Brewers", name: "Orea Z1 brewer", price: 3200, qty: 1,
+    desc: "Single-cup zero-bypass brewer with a built-in drip assist. All the water goes through the bed, so brews are clean, sweet and easy to repeat. Light Tritan body, great for travel. Uses 7cm Z1 filters.",
+    cond: "Great condition", img: null },
+  { id: "switchc", cat: "Brewers", name: "Hario V60 Switch, ceramic", price: 2000, qty: 2, bundle: { qty: 2, price: 3600 }, perk: "Free large glass with each Switch while 2 last. Great for iced pour-overs.",
+    desc: "Close the valve to steep and open it to drain, or brew it like a regular V60. Size 02 ceramic, made in Japan.",
+    cond: "Great condition, no chips", img: null },
+  { id: "switchg", cat: "Brewers", name: "Hario V60 Switch, glass", price: 1200, qty: 1, perk: "Free large glass with each Switch while 2 last. Great for iced pour-overs.",
+    desc: "The original Switch in heat-resistant glass. Size 02, uses standard V60 filters.",
+    cond: "Great condition, no chips", img: null },
+  { id: "neo", cat: "Brewers", name: "Hario V60 NEO 02", price: 1300, qty: 1,
+    desc: "Hario's first real V60 redesign: 72 fine ribs for faster, more even drawdown and sweeter cups. Tritan, practically unbreakable. Fits the Switch base.",
+    cond: "Great condition", img: null },
+  { id: "v60p", cat: "Brewers", name: "Hario V60 ceramic dripper, purple", price: 1000, qty: 2, bundle: { qty: 2, price: 1800 },
+    desc: "The classic V60 in Arita-yaki ceramic, made in Japan. Holds heat well, and the purple glaze looks great on a bar.",
+    cond: "Great condition, no chips", img: null },
+  { id: "icosa", cat: "Cups & servers", name: "ICOSA Cyclone carafe", price: 1500, qty: 1,
+    desc: "Glass server with ICOSA's wave walls and a decanter shape that swirls and aerates as you serve. Fits standard drippers and AeroPress.",
+    cond: "Great condition", img: null },
+  { id: "tajimi", cat: "Cups & servers", name: "ACME Tajimi cup, 300ml", price: 1100, qty: 2, bundle: { qty: 2, price: 2000 },
+    desc: "ACME × Maruasa Porcelain, Tajimi, Japan. Thin, eggshell-like porcelain. Many specialty cafés serve filter coffee in it.",
+    cond: "Great condition", img: null },
+  { id: "figgjo", cat: "Cups & servers", name: "Figgjo cup", price: 700, qty: 1,
+    desc: "Norwegian porcelain from Figgjo, the durable, clean-lined tableware found in Scandinavian cafés.",
+    cond: "Great condition", img: null },
+  { id: "sofa", cat: "Furniture", name: "Small green sofa", price: 4000, qty: 1,
+    desc: "Compact green sofa. Fits a condo, studio or café corner.",
+    cond: "Pickup only. Buyer arranges Lalamove (MPV/van).", img: null },
+  { id: "table", cat: "Furniture", name: "IKEA round wooden table", price: 1500, qty: 1,
+    desc: "Solid round IKEA table. Structurally sturdy, top is well-loved. Great for sanding and refinishing, or just throw a tablecloth on it.",
+    cond: "Pickup only. Lots of marks on the top.", img: null },
+];
+
+// Same Apps Script endpoint as /consult. Reservations arrive with service = "Gear sale".
+// Set to "" to preview without sending.
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbxSPWLa9gLJta5vWLTnsZkGEsl8zJxYn0AZz9Ul00uO5SEnzO6LJChvmXG3ucNnUdLbLQ/exec";
+
+/* ============================================================ */
+const peso = n => "₱" + n.toLocaleString("en-PH");
+const cart = {};          // id -> qty
+let filter = "All";
+const grid = document.getElementById("grid");
+
+function lineTotal(it, q) {
+  if (it.bundle && q === it.bundle.qty) return it.bundle.price;
+  return it.price * q;
+}
+function totals() {
+  let total = 0, full = 0, count = 0, glasses = 0;
+  for (const [id, q] of Object.entries(cart)) {
+    const it = ITEMS.find(i => i.id === id);
+    total += lineTotal(it, q); full += it.price * q; count += q;
+    if (it.perk) glasses += q;
+  }
+  return { total, save: full - total, count, glasses: Math.min(glasses, 2) };
+}
+
+function renderFilters() {
+  const cats = ["All", ...new Set(ITEMS.map(i => i.cat))];
+  const box = document.getElementById("filters");
+  box.innerHTML = "";
+  cats.forEach(c => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.textContent = c;
+    b.setAttribute("aria-pressed", c === filter);
+    b.onclick = () => { filter = c; renderFilters(); renderGrid(); };
+    box.appendChild(b);
+  });
+}
+
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+
+function renderGrid() {
+  grid.innerHTML = "";
+  const list = ITEMS.filter(i => filter === "All" || i.cat === filter)
+    .sort((a, b) => (a.sold === true) - (b.sold === true));
+  list.forEach(it => {
+    const q = cart[it.id] || 0;
+    const card = document.createElement("article");
+    card.className = "card" + (it.sold ? " sold" : "");
+    const initials = it.name.split(" ")[0];
+    card.innerHTML = `
+      <div class="pic">
+        ${it.img ? `<img src="${esc(it.img)}" alt="${esc(it.name)}" loading="lazy">` : `<div class="ph"><div><b>${esc(initials)}</b>Photo soon</div></div>`}
+        ${it.sold ? `<span class="badge">Sold</span>` : it.perk ? `<span class="badge gift">+ free glass</span>` : it.qty > 1 ? `<span class="badge">${it.qty} available</span>` : ""}
+      </div>
+      <div class="body">
+        <span class="cat">${esc(it.cat)}</span>
+        <h2>${esc(it.name)}</h2>
+        <div class="price"><b>${peso(it.price)}</b>${it.qty > 1 ? `<span>each</span>` : ""}</div>
+        ${it.bundle ? `<div class="bundle">All ${it.bundle.qty} for ${peso(it.bundle.price)}</div>` : ""}
+        <p class="desc">${esc(it.desc)}</p>
+        <p class="cond"><b>Condition:</b> ${esc(it.cond)}</p>
+        ${it.perk && !it.sold ? `<p class="perk">🎁 ${esc(it.perk)}</p>` : ""}
+        <div class="actions"></div>
+      </div>`;
+    const act = card.querySelector(".actions");
+    if (it.sold) {
+      act.innerHTML = `<button class="add" disabled>Sold</button>`;
+    } else if (q && it.qty > 1) {
+      act.innerHTML = `<div class="step"><button type="button" aria-label="One less">−</button><output aria-live="polite">${q}</output><button type="button" aria-label="One more" ${q >= it.qty ? "disabled" : ""}>+</button></div><button type="button" class="add in">Remove</button>`;
+      const [minus, plus] = act.querySelectorAll(".step button");
+      minus.onclick = () => setQty(it.id, q - 1);
+      plus.onclick = () => setQty(it.id, q + 1);
+      act.querySelector(".add").onclick = () => setQty(it.id, 0);
+    } else {
+      act.innerHTML = `<button type="button" class="add ${q ? "in" : ""}">${q ? "✓ Added. Remove?" : "Add to reservation"}</button>`;
+      act.querySelector(".add").onclick = () => setQty(it.id, q ? 0 : 1);
+    }
+    grid.appendChild(card);
+  });
+}
+
+function setQty(id, q) {
+  if (q <= 0) delete cart[id]; else cart[id] = q;
+  renderGrid(); renderBar();
+}
+
+function renderBar() {
+  const t = totals();
+  const bar = document.getElementById("bar");
+  bar.hidden = t.count === 0;
+  document.getElementById("barCount").textContent = t.count + (t.count === 1 ? " item" : " items");
+  document.getElementById("barTotal").textContent = peso(t.total);
+  document.getElementById("barSave").textContent = t.save ? `Bundle savings: ${peso(t.save)}` : "";
+}
+
+/* reserve sheet */
+const sheet = document.getElementById("sheet"), scrim = document.getElementById("scrim");
+function openSheet() {
+  const t = totals();
+  const lines = document.getElementById("lines");
+  lines.innerHTML = "";
+  for (const [id, q] of Object.entries(cart)) {
+    const it = ITEMS.find(i => i.id === id);
+    const li = document.createElement("li");
+    li.innerHTML = `<span>${q > 1 ? q + " × " : ""}${esc(it.name)}</span><span>${peso(lineTotal(it, q))}</span>`;
+    lines.appendChild(li);
+  }
+  if (t.glasses) {
+    const li = document.createElement("li");
+    li.innerHTML = `<span class="free">${t.glasses} × large glass (free with Switch)</span><span class="free">₱0</span>`;
+    lines.appendChild(li);
+  }
+  document.getElementById("sheetTotal").textContent = peso(t.total);
+  document.getElementById("reserveForm").hidden = false;
+  document.getElementById("done").hidden = true;
+  document.getElementById("err").textContent = "";
+  sheet.hidden = false; scrim.hidden = false;
+  setTimeout(() => document.getElementById("r_name").focus(), 50);
+}
+function closeSheet() { sheet.hidden = true; scrim.hidden = true; document.getElementById("openReserve").focus(); }
+document.getElementById("openReserve").onclick = openSheet;
+document.getElementById("closeSheet").onclick = closeSheet;
+document.getElementById("doneClose").onclick = closeSheet;
+scrim.onclick = closeSheet;
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !sheet.hidden) closeSheet(); });
+
+let sending = false;
+document.getElementById("send").onclick = async () => {
+  if (sending) return;
+  const v = id => document.getElementById(id).value.trim();
+  const err = document.getElementById("err");
+  err.textContent = "";
+  if (!v("r_name")) { err.textContent = "Please add your name."; return; }
+  if (!v("r_mobile") && !v("r_email")) { err.textContent = "Add a mobile number or email so I can reach you."; return; }
+  if (v("r_email") && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v("r_email"))) { err.textContent = "That email doesn't look right. Check for typos."; return; }
+
+  const t = totals();
+  const itemLines = Object.entries(cart).map(([id, q]) => {
+    const it = ITEMS.find(i => i.id === id);
+    return `${q} x ${it.name} = ${peso(lineTotal(it, q))}`;
+  });
+  if (t.glasses) itemLines.push(`${t.glasses} x large glass (free with Switch)`);
+  const message = [
+    "GEAR SALE RESERVATION",
+    ...itemLines,
+    `TOTAL: ${peso(t.total)}`,
+    "",
+    `Mobile: ${v("r_mobile") || "-"}`,
+    `Handoff: ${v("r_handoff")} | Area: ${v("r_area") || "-"}`,
+    v("r_note") ? `Note: ${v("r_note")}` : ""
+  ].join("\n");
+
+  const p = { submitted_at: new Date().toISOString(), service: "Gear sale", level: "",
+    name: v("r_name"), email: v("r_email"), message, website: document.getElementById("website").value };
+  const btn = document.getElementById("send");
+  sending = true; btn.disabled = true; btn.textContent = "Sending…";
+  try {
+    if (ENDPOINT) await fetch(ENDPOINT, { method: "POST", mode: "no-cors", body: new URLSearchParams(p) });
+    else document.getElementById("preview").hidden = false;
+    document.getElementById("doneContact").textContent = v("r_mobile") || v("r_email");
+    document.getElementById("reserveForm").hidden = true;
+    document.getElementById("done").hidden = false;
+    for (const k in cart) delete cart[k];
+    renderGrid(); renderBar();
+  } catch (e) {
+    err.textContent = "Something went wrong sending this. Check your connection and try again.";
+  } finally { sending = false; btn.disabled = false; btn.textContent = "Send reservation"; }
+};
+
+renderFilters(); renderGrid(); renderBar();
+</script>
+</body>
+</html>
