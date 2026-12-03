@@ -9,9 +9,9 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#4A2C1A">
-<meta name="description" content="Pre-loved coffee gear from a Philippine National Brewers Cup Champion's bar: kettles, scales, drippers, cups, plus a few pieces of furniture. Metro Manila meetup or Lalamove.">
+<meta name="description" content="Pre-loved coffee gear from a Philippine National Brewers Cup Champion\'s bar. Reserve online, then Grab, Lalamove or pick up.">
 <meta property="og:title" content="Gear Sale · Bene Sanchez">
-<meta property="og:description" content="Pre-loved coffee gear from a National Brewers Cup Champion's bar. Reserve online, pay on meetup.">
+<meta property="og:description" content="Pre-loved coffee gear from a National Brewers Cup Champion's bar. Reserve online, then Grab, Lalamove or pick up.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
@@ -239,6 +239,8 @@ document.getElementById("steps").innerHTML = C.steps.map(s => `<li>${esc(s)}</li
 const promo = document.getElementById("promo");
 if (D && D.minItems && D.percent && C.promo) promo.textContent = fill(C.promo); else promo.hidden = true;
 document.getElementById("r_handoff").innerHTML = C.handoffOptions.map(o => `<option>${esc(o)}</option>`).join("");
+// With a single option there's nothing to choose: hide the dropdown (its value is still sent).
+if (C.handoffOptions.length <= 1) document.getElementById("r_handoff").closest(".field").hidden = true;
 
 /* pricing: bundle price when taking the full set; with 5+ items, 10% off list price.
    They don't stack: each line gets whichever is cheaper for the buyer. */

@@ -7,7 +7,7 @@ window.SALE = {
   },
   "copy": {
     "pageTitle": "Gear Sale · Bene Sanchez",
-    "metaDescription": "Pre-loved coffee gear from a Philippine National Brewers Cup Champion's bar: kettles, scales, drippers, cups, plus a few pieces of furniture. Metro Manila meetup or Lalamove.",
+    "metaDescription": "Pre-loved coffee gear from a Philippine National Brewers Cup Champion's bar: kettles, scales, drippers, cups, plus a few other things. Reserve online, then Grab, Lalamove or pick up.",
     "headerTag": "Gear sale",
     "headline": "Clearing Out Sale",
     "lede": "Pre-loved coffee gear (and some other items of interest): kettles, scales, drippers, cups and servers I've brewed and competed with, among other things. Help me find a new home for them!",
@@ -15,7 +15,8 @@ window.SALE = {
       "Pick what you want",
       "Reserve it here",
       "I'll message you to confirm",
-      "Pay cash or GCash on meetup"
+      "Pay via GCash or bank transfer",
+      "Book a Grab or Lalamove, or pick it up"
     ],
     "promo": "Take {minItems} or more items and get {percent}% off everything.",
     "filterAll": "All",
@@ -48,15 +49,14 @@ window.SALE = {
     "emailLabel": "Email",
     "handoffLabel": "How to get it",
     "handoffOptions": [
-      "Meetup",
-      "Lalamove / Grab (I'll pay delivery)",
-      "Pickup"
+      "Grab / Lalamove (I'll book and pay for delivery)",
+      "I'll pick it up myself"
     ],
     "areaLabel": "Your area",
     "areaPlaceholder": "e.g. Pasig, QC, Makati",
     "noteLabel": "Anything else? (optional)",
-    "notePlaceholder": "Questions, preferred meetup time, extra photos you'd like to see…",
-    "finePrint": "Nothing is charged here. A reservation holds the item for 48 hours while we arrange payment and meetup. First confirmed, first served.",
+    "notePlaceholder": "Questions, preferred pickup time, extra photos you'd like to see…",
+    "finePrint": "Nothing is charged here. A reservation holds the item for 48 hours while we arrange payment and pickup. First confirmed, first served.",
     "sendButton": "Send reservation",
     "sendingButton": "Sending…",
     "errorName": "Please add your name.",
@@ -64,9 +64,9 @@ window.SALE = {
     "errorEmail": "That email doesn't look right. Check for typos.",
     "errorSend": "Something went wrong sending this. Check your connection and try again.",
     "doneTitle": "Got it, thank you!",
-    "doneMessage": "I'll message you at {contact} within the day to confirm availability and set up payment and meetup.",
+    "doneMessage": "I'll message you at {contact} within the day to confirm availability and send payment and pickup details.",
     "doneButton": "Back to the sale",
-    "footer": "© Bene Sanchez · Metro Manila meetup, or Lalamove/Grab at buyer's cost"
+    "footer": "© Bene Sanchez · Pickup in Parañaque, or Grab/Lalamove at buyer's cost"
   },
   "items": [
     {
@@ -81,7 +81,7 @@ window.SALE = {
       "img": "",
       "perk": "",
       "desc": "The last generation of Intel 27-inch iMac. 5K Retina display (5120×2880, True Tone), 3.3GHz 6-core Intel Core i5 (10th gen, Turbo up to 4.8GHz), AMD Radeon Pro 5300 4GB, 8GB DDR4 RAM (user-upgradeable to 128GB through the back slot), 512GB SSD. Running macOS Tahoe 26.4. Comes with the Apple keyboard and mouse. Great for photo and video editing, design work, or a big home office screen.",
-      "cond": "Fully working, well looked after. Keyboard and mouse are in fair condition. Erased and reset before handover. Pickup or meetup only.",
+      "cond": "Fully working, well looked after. Keyboard and mouse are in fair condition. Erased and reset before handover. Pickup, or Grab/Lalamove (car).",
       "hidden": false,
       "reserved": false
     },
