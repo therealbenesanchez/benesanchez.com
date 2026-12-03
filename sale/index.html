@@ -221,7 +221,8 @@ footer { max-width: 1160px; margin: 0 auto; padding: 0 clamp(16px, 5vw, 48px) 32
 // which still emails reservations as "New inquiry · Gear sale". Set to "" to preview without sending.
 const ENDPOINT = "https://script.google.com/macros/s/AKfycbxSPWLa9gLJta5vWLTnsZkGEsl8zJxYn0AZz9Ul00uO5SEnzO6LJChvmXG3ucNnUdLbLQ/exec";
 
-const { copy: C, items: ITEMS, discount: D } = window.SALE;
+const { copy: C, discount: D } = window.SALE;
+const ITEMS = window.SALE.items.filter(i => !i.hidden); // hidden items stay in data.js but never show
 const peso = n => "₱" + Math.round(n).toLocaleString("en-PH");
 const fill = (s, vars = {}) => String(s ?? "").replace(/\{(\w+)\}/g, (m, k) => k in vars ? vars[k] : (k in D ? D[k] : m));
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));

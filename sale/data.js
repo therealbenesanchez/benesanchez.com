@@ -79,7 +79,8 @@ window.SALE = {
       "img": "",
       "perk": "",
       "desc": "The last and best Intel 27-inch iMac. Gorgeous 5K Retina display (5120×2880, True Tone), 3.3GHz 6-core Intel Core i5 (10th gen, Turbo up to 4.8GHz), AMD Radeon Pro 5300 4GB, 8GB DDR4 RAM (user-upgradeable to 128GB through the back slot), 512GB SSD. Running macOS Tahoe 26.4. Comes with the Apple keyboard and mouse. Great for photo and video editing, design work, or a big home office screen.",
-      "cond": "Fully working, well looked after. Keyboard and mouse are in fair condition. Erased and reset before handover. Pickup or meetup only."
+      "cond": "Fully working, well looked after. Keyboard and mouse are in fair condition. Erased and reset before handover. Pickup or meetup only.",
+      "hidden": false
     },
     {
       "id": "v63",
@@ -93,7 +94,8 @@ window.SALE = {
       "img": "",
       "perk": "",
       "desc": "Swiss-designed single-dose grinder with vertically mounted 63mm flat burrs. Grinds everything from espresso to filter, with stepless adjustment, very low retention, near-silent motor and double ventilation to keep it cool. 220V.",
-      "cond": "Fair, with visible signs of use. Burrs have been replaced and the grinder was recently serviced, so it grinds like new. The static plate is missing."
+      "cond": "Fair, with visible signs of use. Burrs have been replaced and the grinder was recently serviced, so it grinds like new. The static plate is missing.",
+      "hidden": false
     },
     {
       "id": "duo",
@@ -110,7 +112,8 @@ window.SALE = {
       "perk": "",
       "desc": "Dual sensors read your coffee bed and pour water at the same time, so you see your brew ratio live. 0.1g precision, timer, flow rate, dripper stand included. USB-C, no app needed.",
       "cond": "Tested and working",
-      "glass": false
+      "glass": false,
+      "hidden": false
     },
     {
       "id": "fishx",
@@ -124,7 +127,8 @@ window.SALE = {
       "perk": "",
       "desc": "Timemore's flagship pour-over kettle. Holds temp within ±0.5°C, 40–98°C in 0.5° steps, 900ml, competition-style spout. 220V.",
       "cond": "About 1 year old, good condition",
-      "glass": false
+      "glass": false,
+      "hidden": false
     },
     {
       "id": "stagg",
@@ -141,7 +145,8 @@ window.SALE = {
       "perk": "",
       "desc": "0.9L gooseneck with variable temp, hold mode and brew stopwatch. 220V, kettle + base.",
       "cond": "Fairly used with visible wear. Heats accurately and works fine.",
-      "glass": false
+      "glass": false,
+      "hidden": false
     },
     {
       "id": "mk",
@@ -158,7 +163,8 @@ window.SALE = {
       "perk": "",
       "desc": "Handmade porcelain from MK Studio, Copenhagen. Wave form and mixed glaze make every piece one of a kind, and the shape directs aroma to your nose.",
       "cond": "Superb, like new. No original box.",
-      "glass": false
+      "glass": false,
+      "hidden": false
     },
     {
       "id": "magnolia",
@@ -172,7 +178,8 @@ window.SALE = {
       "perk": "",
       "desc": "Hand-formed from Japanese porcelain by Australian studio Magnolia Mountain. It's always difficult to buy these because they sell out. About 350ml.",
       "cond": "Great condition",
-      "glass": false
+      "glass": false,
+      "hidden": true
     },
     {
       "id": "orea",
@@ -186,7 +193,8 @@ window.SALE = {
       "perk": "Comes with opened box of filters.",
       "desc": "Single-cup zero-bypass brewer with a built-in drip assist. All the water goes through the bed, so brews are clean, sweet and easy to repeat. Light Tritan body, great for travel.",
       "cond": "Great condition",
-      "glass": false
+      "glass": false,
+      "hidden": false
     },
     {
       "id": "switchc",
@@ -203,7 +211,8 @@ window.SALE = {
       "perk": "Free dirty latte glass with each Switch while 2 last. Tall and clear, so the espresso-over-milk layers show. Great for iced pour-overs too.",
       "desc": "Close the valve to steep and open it to drain, or brew it like a regular V60. Size 02 ceramic, made in Japan.",
       "cond": "Great condition, no chips",
-      "glass": true
+      "glass": true,
+      "hidden": false
     },
     {
       "id": "switchg",
@@ -217,7 +226,8 @@ window.SALE = {
       "perk": "Free dirty latte glass with each Switch while 2 last. Tall and clear, so the espresso-over-milk layers show. Great for iced pour-overs too.",
       "desc": "The original Switch in heat-resistant glass. Size 02, uses standard V60 filters.",
       "cond": "Great condition, no chips",
-      "glass": true
+      "glass": true,
+      "hidden": false
     },
     {
       "id": "neo",
@@ -231,7 +241,8 @@ window.SALE = {
       "perk": "",
       "desc": "Hario's first real V60 redesign: 72 fine ribs for faster, more even drawdown and sweeter cups. Tritan, practically unbreakable. Fits the Switch base.",
       "cond": "Great condition",
-      "glass": false
+      "glass": false,
+      "hidden": false
     },
     {
       "id": "v60p",
@@ -248,7 +259,8 @@ window.SALE = {
       "perk": "",
       "desc": "The classic V60 in Arita-yaki ceramic, made in Japan. Holds heat well, and the purple glaze looks great on a bar.",
       "cond": "Great condition, no chips",
-      "glass": false
+      "glass": false,
+      "hidden": false
     },
     {
       "id": "icosa",
@@ -262,7 +274,8 @@ window.SALE = {
       "perk": "",
       "desc": "Glass server with ICOSA's wave walls and a decanter shape that swirls and aerates as you serve. Fits standard drippers and AeroPress.",
       "cond": "Great condition",
-      "glass": false
+      "glass": false,
+      "hidden": false
     },
     {
       "id": "tajimi",
@@ -279,7 +292,8 @@ window.SALE = {
       "perk": "",
       "desc": "ACME × Maruasa Porcelain, Tajimi, Japan. Thin, eggshell-like porcelain. Many specialty cafés serve filter coffee in it.",
       "cond": "Great condition",
-      "glass": false
+      "glass": false,
+      "hidden": false
     },
     {
       "id": "figgjo",
@@ -293,7 +307,8 @@ window.SALE = {
       "perk": "",
       "desc": "The cups used in Tim Wendelboe's cafe. The Split Cup is designed for coffees with intense fruity and floral aromas and bright acidity.",
       "cond": "Great condition",
-      "glass": false
+      "glass": false,
+      "hidden": false
     },
     {
       "id": "mhrise",
@@ -307,7 +322,8 @@ window.SALE = {
       "img": "",
       "perk": "",
       "desc": "Capcom's fast, free-flowing Monster Hunter built for the Switch: Wirebug movement, Palamute riding and online co-op hunts for up to 4. Physical game cartridge with case.",
-      "cond": "Works perfectly. Comes with the original case."
+      "cond": "Works perfectly. Comes with the original case.",
+      "hidden": false
     },
     {
       "id": "sofa",
@@ -321,7 +337,8 @@ window.SALE = {
       "perk": "",
       "desc": "Compact green sofa. Fits a condo, studio or café corner.",
       "cond": "Pickup only. Buyer arranges Lalamove (MPV/van).",
-      "glass": false
+      "glass": false,
+      "hidden": false
     },
     {
       "id": "table",
@@ -335,7 +352,8 @@ window.SALE = {
       "perk": "",
       "desc": "Solid round IKEA table. Structurally sturdy, top is well-loved. Great for sanding and refinishing, or just throw a tablecloth on it.",
       "cond": "Pickup only. Lots of marks on the top.",
-      "glass": false
+      "glass": false,
+      "hidden": false
     }
   ]
 };
