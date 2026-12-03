@@ -197,14 +197,14 @@ window.SALE = {
       "price": 3200,
       "qty": 1,
       "bundle": null,
-      "sold": false,
+      "sold": true,
       "img": "",
       "perk": "Comes with opened box of filters.",
       "desc": "Single-cup zero-bypass brewer with a built-in drip assist. All the water goes through the bed, so brews are clean, sweet and easy to repeat. Light Tritan body, great for travel.",
       "cond": "Great condition",
       "glass": false,
       "hidden": false,
-      "reserved": true
+      "reserved": false
     },
     {
       "id": "switchc",
