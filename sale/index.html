@@ -107,6 +107,8 @@ h1 { font-weight: 400; font-size: clamp(44px, 7vw, 88px); line-height: .95; lett
 .bar .sum { font-size: 15px; }
 .bar .sum b { font-size: 20px; letter-spacing: -.02em; }
 .bar .save { display: block; font-size: 12px; color: #e9b99c; }
+.promo { display: inline-flex; align-items: center; gap: 10px; margin: 22px 0 0; padding: 10px 16px; border-radius: 4px; background: var(--rust); color: var(--paper); font-weight: 600; font-size: 15px; }
+.lines .disc { color: var(--rust); }
 .bar button { background: var(--paper); color: var(--ink); border: 0; border-radius: 4px; padding: 13px 22px; cursor: pointer; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
 
 /* sheet */
@@ -156,200 +158,159 @@ footer { max-width: 1160px; margin: 0 auto; padding: 0 clamp(16px, 5vw, 48px) 32
 <body>
 <header>
   <a class="home-link" href="/">Bene Sanchez</a>
-  <span class="tag">Gear sale</span>
+  <span class="tag" data-copy="headerTag"></span>
 </header>
 
 <main>
   <section class="intro">
-    <h1>Clearing out the bar.</h1>
-    <p class="lede">Pre-loved coffee gear from my home bar: kettles, scales, drippers, cups and servers I've brewed and competed with. Plus a couple of pieces of furniture. Everything works and has been well looked after.</p>
-    <ul class="how">
-      <li>Pick what you want</li>
-      <li>Reserve it here</li>
-      <li>I'll message you to confirm</li>
-      <li>Pay cash or GCash on meetup</li>
-    </ul>
+    <h1 data-copy="headline"></h1>
+    <p class="lede" data-copy="lede"></p>
+    <ul class="how" id="steps"></ul>
+    <p class="promo" id="promo"></p>
   </section>
 
   <div class="filters" id="filters" role="group" aria-label="Filter by category"></div>
   <div class="grid" id="grid"></div>
 </main>
 
-<footer>© Bene Sanchez · Metro Manila meetup, or Lalamove/Grab at buyer's cost</footer>
+<footer data-copy="footer"></footer>
 
 <div class="bar" id="bar" hidden>
   <div class="sum"><span id="barCount"></span> · <b id="barTotal"></b><span class="save" id="barSave"></span></div>
-  <button type="button" id="openReserve">Reserve</button>
+  <button type="button" id="openReserve" data-copy="reserveButton"></button>
 </div>
 
 <div class="scrim" id="scrim" hidden></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
   <div class="sheet-head">
-    <h2 id="sheetTitle">Reserve these</h2>
+    <h2 id="sheetTitle" data-copy="sheetTitle"></h2>
     <button type="button" class="close" id="closeSheet" aria-label="Close">✕</button>
   </div>
   <div id="reserveForm">
     <ul class="lines" id="lines"></ul>
-    <div class="total"><span>Total</span><span id="sheetTotal"></span></div>
+    <div class="total"><span data-copy="totalLabel"></span><span id="sheetTotal"></span></div>
     <div class="hp" aria-hidden="true"><label for="website">Website</label><input type="text" id="website" tabindex="-1" autocomplete="off"></div>
-    <div class="field"><label for="r_name">Your name</label><input id="r_name" autocomplete="name"></div>
+    <div class="field"><label for="r_name" data-copy="nameLabel"></label><input id="r_name" autocomplete="name"></div>
     <div class="row">
-      <div class="field"><label for="r_mobile">Mobile / Viber</label><input id="r_mobile" type="tel" autocomplete="tel" placeholder="09xx xxx xxxx"></div>
-      <div class="field"><label for="r_email">Email</label><input id="r_email" type="email" autocomplete="email"></div>
+      <div class="field"><label for="r_mobile" data-copy="mobileLabel"></label><input id="r_mobile" type="tel" autocomplete="tel" data-ph="mobilePlaceholder"></div>
+      <div class="field"><label for="r_email" data-copy="emailLabel"></label><input id="r_email" type="email" autocomplete="email"></div>
     </div>
     <div class="row">
-      <div class="field"><label for="r_handoff">How to get it</label>
-        <select id="r_handoff"><option>Meetup</option><option>Lalamove / Grab (I'll pay delivery)</option><option>Pickup</option></select>
-      </div>
-      <div class="field"><label for="r_area">Your area</label><input id="r_area" placeholder="e.g. Pasig, QC, Makati"></div>
+      <div class="field"><label for="r_handoff" data-copy="handoffLabel"></label><select id="r_handoff"></select></div>
+      <div class="field"><label for="r_area" data-copy="areaLabel"></label><input id="r_area" data-ph="areaPlaceholder"></div>
     </div>
-    <div class="field"><label for="r_note">Anything else? (optional)</label><textarea id="r_note" placeholder="Questions, preferred meetup time, extra photos you'd like to see…"></textarea></div>
-    <p class="fine">Nothing is charged here. A reservation holds the item for 48 hours while we arrange payment and meetup. First confirmed, first served.</p>
+    <div class="field"><label for="r_note" data-copy="noteLabel"></label><textarea id="r_note" data-ph="notePlaceholder"></textarea></div>
+    <p class="fine" data-copy="finePrint"></p>
     <p class="err" id="err" role="alert"></p>
-    <button type="button" class="send" id="send">Send reservation</button>
+    <button type="button" class="send" id="send" data-copy="sendButton"></button>
   </div>
   <div class="done" id="done" hidden>
-    <p><b>Got it, thank you!</b></p>
-    <p>I'll message you at <b id="doneContact"></b> within the day to confirm availability and set up payment and meetup.</p>
+    <p><b data-copy="doneTitle"></b></p>
+    <p id="doneMessage"></p>
     <p class="fine" id="preview" hidden>Preview mode: no endpoint set, so nothing was sent.</p>
-    <button type="button" class="send" id="doneClose">Back to the sale</button>
+    <button type="button" class="send" id="doneClose" data-copy="doneButton"></button>
   </div>
 </div>
 
+<script src="data.js"></script>
 <script>
-/* ============================================================
-   EDIT HERE to update the sale.
-   - Mark something sold:  sold: true
-   - Fewer left:           change qty
-   - Add a photo:          put the file in /sale/img/ and set img: "img/filename.jpg"
-   - bundle: price when someone takes all of them
-   ============================================================ */
-const ITEMS = [
-  { id: "duo", cat: "Scales", name: "Timemore Black Mirror DUO scale", price: 6000, qty: 3, bundle: { qty: 3, price: 16500 },
-    desc: "Dual sensors read your coffee bed and pour water at the same time, so you see your brew ratio live. 0.1g precision, timer, flow rate, dripper stand included. USB-C, no app needed.",
-    cond: "Tested and working", img: null },
-  { id: "fishx", cat: "Kettles", name: "Timemore Fish Pro X kettle", price: 7500, qty: 1,
-    desc: "Timemore's flagship pour-over kettle. Holds temp within ±0.5°C, 40–98°C in 0.5° steps, 900ml, competition-style spout. 220V.",
-    cond: "About 1 year old, good condition", img: null },
-  { id: "stagg", cat: "Kettles", name: "Fellow Stagg EKG (original)", price: 5500, qty: 2, bundle: { qty: 2, price: 9500 },
-    desc: "0.9L gooseneck with variable temp, hold mode and brew stopwatch. 220V, kettle + base.",
-    cond: "Fairly used with visible wear. Heats accurately and works perfectly.", img: null },
-  { id: "mk", cat: "Cups & servers", name: "MK Studio Mix Wave S sensory cup (orange)", price: 2500, qty: 3, bundle: { qty: 3, price: 7000 },
-    desc: "Handmade porcelain from MK Studio, Copenhagen. Wave form and mixed glaze make every piece one of a kind, and the shape directs aroma to your nose.",
-    cond: "Superb, like new. No original box.", img: null },
-  { id: "magnolia", cat: "Cups & servers", name: "Magnolia Mountain medium tumbler", price: 2800, qty: 1,
-    desc: "Hand-formed from Japanese porcelain by Australian studio Magnolia Mountain. Their pieces sell out fast. About 350ml.",
-    cond: "Great condition", img: null },
-  { id: "orea", cat: "Brewers", name: "Orea Z1 brewer", price: 3200, qty: 1,
-    desc: "Single-cup zero-bypass brewer with a built-in drip assist. All the water goes through the bed, so brews are clean, sweet and easy to repeat. Light Tritan body, great for travel. Uses 7cm Z1 filters.",
-    cond: "Great condition", img: null },
-  { id: "switchc", cat: "Brewers", name: "Hario V60 Switch, ceramic", price: 2000, qty: 2, bundle: { qty: 2, price: 3600 }, perk: "Free large glass with each Switch while 2 last. Great for iced pour-overs.",
-    desc: "Close the valve to steep and open it to drain, or brew it like a regular V60. Size 02 ceramic, made in Japan.",
-    cond: "Great condition, no chips", img: null },
-  { id: "switchg", cat: "Brewers", name: "Hario V60 Switch, glass", price: 1200, qty: 1, perk: "Free large glass with each Switch while 2 last. Great for iced pour-overs.",
-    desc: "The original Switch in heat-resistant glass. Size 02, uses standard V60 filters.",
-    cond: "Great condition, no chips", img: null },
-  { id: "neo", cat: "Brewers", name: "Hario V60 NEO 02", price: 1300, qty: 1,
-    desc: "Hario's first real V60 redesign: 72 fine ribs for faster, more even drawdown and sweeter cups. Tritan, practically unbreakable. Fits the Switch base.",
-    cond: "Great condition", img: null },
-  { id: "v60p", cat: "Brewers", name: "Hario V60 ceramic dripper, purple", price: 1000, qty: 2, bundle: { qty: 2, price: 1800 },
-    desc: "The classic V60 in Arita-yaki ceramic, made in Japan. Holds heat well, and the purple glaze looks great on a bar.",
-    cond: "Great condition, no chips", img: null },
-  { id: "icosa", cat: "Cups & servers", name: "ICOSA Cyclone carafe", price: 1500, qty: 1,
-    desc: "Glass server with ICOSA's wave walls and a decanter shape that swirls and aerates as you serve. Fits standard drippers and AeroPress.",
-    cond: "Great condition", img: null },
-  { id: "tajimi", cat: "Cups & servers", name: "ACME Tajimi cup, 300ml", price: 1100, qty: 2, bundle: { qty: 2, price: 2000 },
-    desc: "ACME × Maruasa Porcelain, Tajimi, Japan. Thin, eggshell-like porcelain. Many specialty cafés serve filter coffee in it.",
-    cond: "Great condition", img: null },
-  { id: "figgjo", cat: "Cups & servers", name: "Figgjo cup", price: 700, qty: 1,
-    desc: "Norwegian porcelain from Figgjo, the durable, clean-lined tableware found in Scandinavian cafés.",
-    cond: "Great condition", img: null },
-  { id: "sofa", cat: "Furniture", name: "Small green sofa", price: 4000, qty: 1,
-    desc: "Compact green sofa. Fits a condo, studio or café corner.",
-    cond: "Pickup only. Buyer arranges Lalamove (MPV/van).", img: null },
-  { id: "table", cat: "Furniture", name: "IKEA round wooden table", price: 1500, qty: 1,
-    desc: "Solid round IKEA table. Structurally sturdy, top is well-loved. Great for sanding and refinishing, or just throw a tablecloth on it.",
-    cond: "Pickup only. Lots of marks on the top.", img: null },
-];
-
-// Same Apps Script endpoint as /consult. Reservations arrive with service = "Gear sale".
-// Set to "" to preview without sending.
+// Content lives in data.js (edit it with the Gear Sale Editor). This file is just the machinery.
+// Same Apps Script endpoint as /consult. Reservations arrive with service = "Gear sale". Set to "" to preview without sending.
 const ENDPOINT = "https://script.google.com/macros/s/AKfycbxSPWLa9gLJta5vWLTnsZkGEsl8zJxYn0AZz9Ul00uO5SEnzO6LJChvmXG3ucNnUdLbLQ/exec";
 
-/* ============================================================ */
-const peso = n => "₱" + n.toLocaleString("en-PH");
-const cart = {};          // id -> qty
-let filter = "All";
+const { copy: C, items: ITEMS, discount: D } = window.SALE;
+const peso = n => "₱" + Math.round(n).toLocaleString("en-PH");
+const fill = (s, vars = {}) => String(s ?? "").replace(/\{(\w+)\}/g, (m, k) => k in vars ? vars[k] : (k in D ? D[k] : m));
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const cart = {};
+let filter = null;
 const grid = document.getElementById("grid");
 
-function lineTotal(it, q) {
-  if (it.bundle && q === it.bundle.qty) return it.bundle.price;
-  return it.price * q;
-}
+/* static copy */
+document.title = C.pageTitle;
+document.querySelector('meta[name="description"]').content = C.metaDescription;
+document.querySelectorAll("[data-copy]").forEach(el => el.textContent = fill(C[el.dataset.copy]));
+document.querySelectorAll("[data-ph]").forEach(el => el.placeholder = fill(C[el.dataset.ph]));
+document.getElementById("steps").innerHTML = C.steps.map(s => `<li>${esc(s)}</li>`).join("");
+const promo = document.getElementById("promo");
+if (D && D.minItems && D.percent && C.promo) promo.textContent = fill(C.promo); else promo.hidden = true;
+document.getElementById("r_handoff").innerHTML = C.handoffOptions.map(o => `<option>${esc(o)}</option>`).join("");
+
+/* pricing: bundle price when taking the full set; with 5+ items, 10% off list price.
+   They don't stack: each line gets whichever is cheaper for the buyer. */
 function totals() {
-  let total = 0, full = 0, count = 0, glasses = 0;
+  let count = 0, full = 0, glasses = 0;
   for (const [id, q] of Object.entries(cart)) {
     const it = ITEMS.find(i => i.id === id);
-    total += lineTotal(it, q); full += it.price * q; count += q;
-    if (it.perk) glasses += q;
+    count += q; full += it.price * q; if (it.perk) glasses += q;
   }
-  return { total, save: full - total, count, glasses: Math.min(glasses, 2) };
+  const discountOn = D && D.minItems > 0 && count >= D.minItems;
+  const lines = Object.entries(cart).map(([id, q]) => {
+    const it = ITEMS.find(i => i.id === id);
+    const list = it.price * q;
+    const options = [list];
+    if (it.bundle && q === it.bundle.qty) options.push(it.bundle.price);
+    if (discountOn) options.push(list * (100 - D.percent) / 100);
+    return { it, q, list, price: Math.min(...options) };
+  });
+  const total = lines.reduce((s, l) => s + l.price, 0);
+  return { lines, count, full, total, save: full - total, glasses: Math.min(glasses, 2), discountOn };
 }
 
 function renderFilters() {
-  const cats = ["All", ...new Set(ITEMS.map(i => i.cat))];
+  const cats = [null, ...new Set(ITEMS.map(i => i.cat))];
   const box = document.getElementById("filters");
   box.innerHTML = "";
   cats.forEach(c => {
     const b = document.createElement("button");
-    b.type = "button"; b.className = "chip"; b.textContent = c;
+    b.type = "button"; b.className = "chip"; b.textContent = c ?? C.filterAll;
     b.setAttribute("aria-pressed", c === filter);
     b.onclick = () => { filter = c; renderFilters(); renderGrid(); };
     box.appendChild(b);
   });
 }
 
-function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
-
 function renderGrid() {
   grid.innerHTML = "";
-  const list = ITEMS.filter(i => filter === "All" || i.cat === filter)
-    .sort((a, b) => (a.sold === true) - (b.sold === true));
-  list.forEach(it => {
-    const q = cart[it.id] || 0;
-    const card = document.createElement("article");
-    card.className = "card" + (it.sold ? " sold" : "");
-    const initials = it.name.split(" ")[0];
-    card.innerHTML = `
-      <div class="pic">
-        ${it.img ? `<img src="${esc(it.img)}" alt="${esc(it.name)}" loading="lazy">` : `<div class="ph"><div><b>${esc(initials)}</b>Photo soon</div></div>`}
-        ${it.sold ? `<span class="badge">Sold</span>` : it.perk ? `<span class="badge gift">+ free glass</span>` : it.qty > 1 ? `<span class="badge">${it.qty} available</span>` : ""}
-      </div>
-      <div class="body">
-        <span class="cat">${esc(it.cat)}</span>
-        <h2>${esc(it.name)}</h2>
-        <div class="price"><b>${peso(it.price)}</b>${it.qty > 1 ? `<span>each</span>` : ""}</div>
-        ${it.bundle ? `<div class="bundle">All ${it.bundle.qty} for ${peso(it.bundle.price)}</div>` : ""}
-        <p class="desc">${esc(it.desc)}</p>
-        <p class="cond"><b>Condition:</b> ${esc(it.cond)}</p>
-        ${it.perk && !it.sold ? `<p class="perk">🎁 ${esc(it.perk)}</p>` : ""}
-        <div class="actions"></div>
-      </div>`;
-    const act = card.querySelector(".actions");
-    if (it.sold) {
-      act.innerHTML = `<button class="add" disabled>Sold</button>`;
-    } else if (q && it.qty > 1) {
-      act.innerHTML = `<div class="step"><button type="button" aria-label="One less">−</button><output aria-live="polite">${q}</output><button type="button" aria-label="One more" ${q >= it.qty ? "disabled" : ""}>+</button></div><button type="button" class="add in">Remove</button>`;
-      const [minus, plus] = act.querySelectorAll(".step button");
-      minus.onclick = () => setQty(it.id, q - 1);
-      plus.onclick = () => setQty(it.id, q + 1);
-      act.querySelector(".add").onclick = () => setQty(it.id, 0);
-    } else {
-      act.innerHTML = `<button type="button" class="add ${q ? "in" : ""}">${q ? "✓ Added. Remove?" : "Add to reservation"}</button>`;
-      act.querySelector(".add").onclick = () => setQty(it.id, q ? 0 : 1);
-    }
-    grid.appendChild(card);
-  });
+  ITEMS.filter(i => filter === null || i.cat === filter)
+    .sort((a, b) => (a.sold === true) - (b.sold === true))
+    .forEach(it => {
+      const q = cart[it.id] || 0;
+      const card = document.createElement("article");
+      card.className = "card" + (it.sold ? " sold" : "");
+      const badge = it.sold ? `<span class="badge">${esc(C.soldBadge)}</span>`
+        : it.perk ? `<span class="badge gift">${esc(C.freeGlassBadge)}</span>`
+        : it.qty > 1 ? `<span class="badge">${esc(fill(C.available, { n: it.qty }))}</span>` : "";
+      card.innerHTML = `
+        <div class="pic">
+          ${it.img ? `<img src="${esc(it.img)}" alt="${esc(it.name)}" loading="lazy">` : `<div class="ph"><div><b>${esc(it.name.split(" ")[0])}</b>${esc(C.photoSoon)}</div></div>`}
+          ${badge}
+        </div>
+        <div class="body">
+          <span class="cat">${esc(it.cat)}</span>
+          <h2>${esc(it.name)}</h2>
+          <div class="price"><b>${peso(it.price)}</b>${it.qty > 1 ? `<span>${esc(C.each)}</span>` : ""}</div>
+          ${it.bundle ? `<div class="bundle">${esc(fill(C.bundle, { n: it.bundle.qty, price: peso(it.bundle.price) }))}</div>` : ""}
+          <p class="desc">${esc(it.desc)}</p>
+          <p class="cond"><b>${esc(C.conditionLabel)}</b> ${esc(it.cond)}</p>
+          ${it.perk && !it.sold ? `<p class="perk">🎁 ${esc(it.perk)}</p>` : ""}
+          <div class="actions"></div>
+        </div>`;
+      const act = card.querySelector(".actions");
+      if (it.sold) {
+        act.innerHTML = `<button class="add" disabled>${esc(C.soldButton)}</button>`;
+      } else if (q && it.qty > 1) {
+        act.innerHTML = `<div class="step"><button type="button" aria-label="One less">−</button><output aria-live="polite">${q}</output><button type="button" aria-label="One more" ${q >= it.qty ? "disabled" : ""}>+</button></div><button type="button" class="add in">${esc(C.removeButton)}</button>`;
+        const [minus, plus] = act.querySelectorAll(".step button");
+        minus.onclick = () => setQty(it.id, q - 1);
+        plus.onclick = () => setQty(it.id, q + 1);
+        act.querySelector(".add").onclick = () => setQty(it.id, 0);
+      } else {
+        act.innerHTML = `<button type="button" class="add ${q ? "in" : ""}">${esc(q ? C.addedButton : C.addButton)}</button>`;
+        act.querySelector(".add").onclick = () => setQty(it.id, q ? 0 : 1);
+      }
+      grid.appendChild(card);
+    });
 }
 
 function setQty(id, q) {
@@ -359,30 +320,24 @@ function setQty(id, q) {
 
 function renderBar() {
   const t = totals();
-  const bar = document.getElementById("bar");
-  bar.hidden = t.count === 0;
-  document.getElementById("barCount").textContent = t.count + (t.count === 1 ? " item" : " items");
+  document.getElementById("bar").hidden = t.count === 0;
+  document.getElementById("barCount").textContent = `${t.count} ${t.count === 1 ? C.barItem : C.barItems}`;
   document.getElementById("barTotal").textContent = peso(t.total);
-  document.getElementById("barSave").textContent = t.save ? `Bundle savings: ${peso(t.save)}` : "";
+  const notes = [];
+  if (t.discountOn) notes.push(fill(C.barDiscountOn));
+  else if (D && D.minItems > 0) notes.push(fill(C.barDiscountHint, { left: D.minItems - t.count }));
+  if (t.save > 0) notes.push(fill(C.barSavings, { price: peso(t.save) }));
+  document.getElementById("barSave").textContent = notes.join(" · ");
 }
 
 /* reserve sheet */
 const sheet = document.getElementById("sheet"), scrim = document.getElementById("scrim");
 function openSheet() {
   const t = totals();
-  const lines = document.getElementById("lines");
-  lines.innerHTML = "";
-  for (const [id, q] of Object.entries(cart)) {
-    const it = ITEMS.find(i => i.id === id);
-    const li = document.createElement("li");
-    li.innerHTML = `<span>${q > 1 ? q + " × " : ""}${esc(it.name)}</span><span>${peso(lineTotal(it, q))}</span>`;
-    lines.appendChild(li);
-  }
-  if (t.glasses) {
-    const li = document.createElement("li");
-    li.innerHTML = `<span class="free">${t.glasses} × large glass (free with Switch)</span><span class="free">₱0</span>`;
-    lines.appendChild(li);
-  }
+  const rows = t.lines.map(l => `<li><span>${l.q > 1 ? l.q + " × " : ""}${esc(l.it.name)}</span><span>${peso(l.price)}</span></li>`);
+  if (t.glasses) rows.push(`<li><span class="free">${esc(fill(C.freeGlassLine, { n: t.glasses }))}</span><span class="free">₱0</span></li>`);
+  if (t.discountOn) rows.push(`<li><span class="disc">${esc(fill(C.discountLine))}</span><span class="disc">−${peso(t.save)}</span></li>`);
+  document.getElementById("lines").innerHTML = rows.join("");
   document.getElementById("sheetTotal").textContent = peso(t.total);
   document.getElementById("reserveForm").hidden = false;
   document.getElementById("done").hidden = true;
@@ -403,21 +358,16 @@ document.getElementById("send").onclick = async () => {
   const v = id => document.getElementById(id).value.trim();
   const err = document.getElementById("err");
   err.textContent = "";
-  if (!v("r_name")) { err.textContent = "Please add your name."; return; }
-  if (!v("r_mobile") && !v("r_email")) { err.textContent = "Add a mobile number or email so I can reach you."; return; }
-  if (v("r_email") && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v("r_email"))) { err.textContent = "That email doesn't look right. Check for typos."; return; }
+  if (!v("r_name")) { err.textContent = C.errorName; return; }
+  if (!v("r_mobile") && !v("r_email")) { err.textContent = C.errorContact; return; }
+  if (v("r_email") && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v("r_email"))) { err.textContent = C.errorEmail; return; }
 
   const t = totals();
-  const itemLines = Object.entries(cart).map(([id, q]) => {
-    const it = ITEMS.find(i => i.id === id);
-    return `${q} x ${it.name} = ${peso(lineTotal(it, q))}`;
-  });
+  const itemLines = t.lines.map(l => `${l.q} x ${l.it.name} = ${peso(l.price)}${l.price < l.list ? ` (list ${peso(l.list)})` : ""}`);
   if (t.glasses) itemLines.push(`${t.glasses} x large glass (free with Switch)`);
+  if (t.discountOn) itemLines.push(`${D.percent}% off for ${D.minItems}+ items applied`);
   const message = [
-    "GEAR SALE RESERVATION",
-    ...itemLines,
-    `TOTAL: ${peso(t.total)}`,
-    "",
+    "GEAR SALE RESERVATION", ...itemLines, `TOTAL: ${peso(t.total)}`, "",
     `Mobile: ${v("r_mobile") || "-"}`,
     `Handoff: ${v("r_handoff")} | Area: ${v("r_area") || "-"}`,
     v("r_note") ? `Note: ${v("r_note")}` : ""
@@ -426,18 +376,18 @@ document.getElementById("send").onclick = async () => {
   const p = { submitted_at: new Date().toISOString(), service: "Gear sale", level: "",
     name: v("r_name"), email: v("r_email"), message, website: document.getElementById("website").value };
   const btn = document.getElementById("send");
-  sending = true; btn.disabled = true; btn.textContent = "Sending…";
+  sending = true; btn.disabled = true; btn.textContent = C.sendingButton;
   try {
     if (ENDPOINT) await fetch(ENDPOINT, { method: "POST", mode: "no-cors", body: new URLSearchParams(p) });
     else document.getElementById("preview").hidden = false;
-    document.getElementById("doneContact").textContent = v("r_mobile") || v("r_email");
+    document.getElementById("doneMessage").innerHTML = esc(C.doneMessage).replace("{contact}", `<b>${esc(v("r_mobile") || v("r_email"))}</b>`);
     document.getElementById("reserveForm").hidden = true;
     document.getElementById("done").hidden = false;
     for (const k in cart) delete cart[k];
     renderGrid(); renderBar();
   } catch (e) {
-    err.textContent = "Something went wrong sending this. Check your connection and try again.";
-  } finally { sending = false; btn.disabled = false; btn.textContent = "Send reservation"; }
+    err.textContent = C.errorSend;
+  } finally { sending = false; btn.disabled = false; btn.textContent = C.sendButton; }
 };
 
 renderFilters(); renderGrid(); renderBar();
