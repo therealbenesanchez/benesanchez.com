@@ -244,7 +244,7 @@ function totals() {
   let count = 0, full = 0, glasses = 0;
   for (const [id, q] of Object.entries(cart)) {
     const it = ITEMS.find(i => i.id === id);
-    count += q; full += it.price * q; if (it.perk) glasses += q;
+    count += q; full += it.price * q; if (it.glass) glasses += q;
   }
   const discountOn = D && D.minItems > 0 && count >= D.minItems;
   const lines = Object.entries(cart).map(([id, q]) => {
@@ -281,7 +281,7 @@ function renderGrid() {
       const card = document.createElement("article");
       card.className = "card" + (it.sold ? " sold" : "");
       const badge = it.sold ? `<span class="badge">${esc(C.soldBadge)}</span>`
-        : it.perk ? `<span class="badge gift">${esc(C.freeGlassBadge)}</span>`
+        : it.glass ? `<span class="badge gift">${esc(C.freeGlassBadge)}</span>`
         : it.qty > 1 ? `<span class="badge">${esc(fill(C.available, { n: it.qty }))}</span>` : "";
       card.innerHTML = `
         <div class="pic">
