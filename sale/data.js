@@ -68,6 +68,20 @@ window.SALE = {
   },
   "items": [
     {
+      "id": "imac",
+      "cat": "Computers",
+      "name": "iMac 27-inch Retina 5K (2020)",
+      "price": 38000,
+      "qty": 1,
+      "bundle": null,
+      "sold": false,
+      "glass": false,
+      "img": "",
+      "perk": "",
+      "desc": "The last and best Intel 27-inch iMac. Gorgeous 5K Retina display (5120×2880, True Tone), 3.3GHz 6-core Intel Core i5 (10th gen, Turbo up to 4.8GHz), AMD Radeon Pro 5300 4GB, 8GB DDR4 RAM (user-upgradeable to 128GB through the back slot), 512GB SSD. Running macOS Tahoe 26.4. Great for photo and video editing, design work, or a big home office screen.",
+      "cond": "Fully working, well looked after. Erased and reset before handover. Pickup or meetup only."
+    },
+    {
       "id": "duo",
       "cat": "Scales",
       "name": "Timemore Black Mirror DUO scale",
