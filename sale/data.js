@@ -71,15 +71,29 @@ window.SALE = {
       "id": "imac",
       "cat": "Computers",
       "name": "iMac 27-inch Retina 5K (2020)",
-      "price": 38000,
+      "price": 40000,
       "qty": 1,
       "bundle": null,
       "sold": false,
       "glass": false,
       "img": "",
       "perk": "",
-      "desc": "The last and best Intel 27-inch iMac. Gorgeous 5K Retina display (5120×2880, True Tone), 3.3GHz 6-core Intel Core i5 (10th gen, Turbo up to 4.8GHz), AMD Radeon Pro 5300 4GB, 8GB DDR4 RAM (user-upgradeable to 128GB through the back slot), 512GB SSD. Running macOS Tahoe 26.4. Great for photo and video editing, design work, or a big home office screen.",
-      "cond": "Fully working, well looked after. Erased and reset before handover. Pickup or meetup only."
+      "desc": "The last and best Intel 27-inch iMac. Gorgeous 5K Retina display (5120×2880, True Tone), 3.3GHz 6-core Intel Core i5 (10th gen, Turbo up to 4.8GHz), AMD Radeon Pro 5300 4GB, 8GB DDR4 RAM (user-upgradeable to 128GB through the back slot), 512GB SSD. Running macOS Tahoe 26.4. Comes with the Apple keyboard and mouse. Great for photo and video editing, design work, or a big home office screen.",
+      "cond": "Fully working, well looked after. Keyboard and mouse are in fair condition. Erased and reset before handover. Pickup or meetup only."
+    },
+    {
+      "id": "v63",
+      "cat": "Grinders",
+      "name": "Bentwood Vertical 63 grinder",
+      "price": 72000,
+      "qty": 1,
+      "bundle": null,
+      "sold": false,
+      "glass": false,
+      "img": "",
+      "perk": "",
+      "desc": "Swiss-designed single-dose grinder with vertically mounted 63mm flat burrs. Grinds everything from espresso to filter, with stepless adjustment, very low retention, near-silent motor and double ventilation to keep it cool. 220V.",
+      "cond": "Fair, with visible signs of use. Burrs have been replaced and the grinder was recently serviced, so it grinds like new. The static plate is missing."
     },
     {
       "id": "duo",
