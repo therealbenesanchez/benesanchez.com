@@ -66,7 +66,7 @@ window.SALE = {
     "doneTitle": "Got it, thank you!",
     "doneMessage": "I'll message you at {contact} within the day to confirm availability and send payment and pickup details.",
     "doneButton": "Back to the sale",
-    "footer": "© Bene Sanchez · Pickup in Parañaque, or Grab/Lalamove at buyer's cost"
+    "footer": "© Bene Sanchez · Grab/Lalamove at buyer's cost"
   },
   "items": [
     {
