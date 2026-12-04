@@ -381,7 +381,7 @@ window.SALE = {
       "img3": "img/dishes-3.jpg",
       "perk": "",
       "desc": "Hand-glazed vintage Japanese dishes in blue and white, in a mix of shallow dishes, deeper bowls and an oval plate. Lovely for pastries (I used them for madeleines), snacks or small plates.",
-      "cond": "Vintage, with normal age. One oval plate has a small chip in the glaze.",
+      "cond": "Vintage, in good condition for its age. No chips or cracks.",
       "hidden": false,
       "reserved": false
     },
