@@ -260,7 +260,7 @@ window.SALE = {
     {
       "id": "v60p",
       "cat": "Brewers",
-      "name": "Hario V60 ceramic dripper, purple",
+      "name": "Hario V60 ceramic dripper, purple and grey",
       "price": 1000,
       "qty": 2,
       "bundle": {
@@ -270,7 +270,7 @@ window.SALE = {
       "sold": false,
       "img": "img/v60p.jpg",
       "perk": "",
-      "desc": "The classic V60 in Arita-yaki ceramic, made in Japan. Holds heat well, and the purple colorway is unique.",
+      "desc": "The classic V60 in Arita-yaki ceramic, made in Japan. Holds heat well. One in purple, one in grey, both size 02.",
       "cond": "Great condition, no chips",
       "glass": false,
       "hidden": false,
