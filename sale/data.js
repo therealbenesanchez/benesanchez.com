@@ -253,7 +253,7 @@ window.SALE = {
       "cond": "Great condition, no chips",
       "glass": true,
       "hidden": false,
-      "reserved": false
+      "reserved": true
     },
     {
       "id": "neo",
