@@ -72,6 +72,12 @@ h1 { color: var(--rust); font-weight: 400; font-size: clamp(44px, 7vw, 88px); li
 .card.sold:hover { transform: none; box-shadow: none; }
 .pic { position: relative; aspect-ratio: 4 / 3; background: var(--surface); border-bottom: 1px solid var(--line); }
 .pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pic .track { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.pic .track::-webkit-scrollbar { display: none; }
+.pic .track img { flex: 0 0 100%; scroll-snap-align: start; }
+.pic .dots { position: absolute; left: 0; right: 0; bottom: 10px; display: flex; justify-content: center; gap: 6px; pointer-events: none; }
+.pic .dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,.55); box-shadow: 0 0 2px rgba(0,0,0,.4); transition: background .15s; }
+.pic .dots i.on { background: #fff; }
 .pic .ph { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 20px; color: var(--muted); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
 .pic .ph b { display: block; font-size: 30px; letter-spacing: -.03em; text-transform: none; color: #9E7C64; font-weight: 600; margin-bottom: 4px; }
 .badge { position: absolute; top: 10px; left: 10px; background: var(--btn); color: var(--btn-ink); font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 5px 9px; border-radius: 3px; }
@@ -276,6 +282,30 @@ function renderFilters() {
   });
 }
 
+function picHTML(it) {
+  const ph = [it.img, it.img2, it.img3].filter(Boolean);
+  if (!ph.length) return `<div class="ph"><div><b>${esc(it.name.split(" ")[0])}</b>${esc(C.photoSoon)}</div></div>`;
+  if (ph.length === 1) return `<img src="${esc(ph[0])}" alt="${esc(it.name)}" loading="lazy">`;
+  return `<div class="track">${ph.map((src, n) => `<img src="${esc(src)}" alt="${esc(it.name)}, photo ${n + 1}" loading="lazy">`).join("")}</div>` +
+    `<div class="dots">${ph.map((_, n) => `<i${n ? "" : ' class="on"'}></i>`).join("")}</div>`;
+}
+function wireGallery(card) {
+  const track = card.querySelector(".track");
+  if (!track) return;
+  const dots = [...card.querySelectorAll(".dots i")], n = dots.length;
+  track.addEventListener("scroll", () => {
+    const k = Math.round(track.scrollLeft / track.clientWidth);
+    dots.forEach((d, x) => d.classList.toggle("on", x === k));
+  }, { passive: true });
+  if (matchMedia("(hover: hover)").matches) {
+    track.addEventListener("mousemove", e => {
+      const r = track.getBoundingClientRect();
+      const k = Math.min(n - 1, Math.floor((e.clientX - r.left) / r.width * n));
+      track.scrollTo({ left: k * track.clientWidth });
+    });
+    track.addEventListener("mouseleave", () => track.scrollTo({ left: 0 }));
+  }
+}
 function renderGrid() {
   grid.innerHTML = "";
   ITEMS.filter(i => filter === null || i.cat === filter)
@@ -290,7 +320,7 @@ function renderGrid() {
         : it.qty > 1 ? `<span class="badge">${esc(fill(C.available, { n: it.qty }))}</span>` : "";
       card.innerHTML = `
         <div class="pic">
-          ${it.img ? `<img src="${esc(it.img)}" alt="${esc(it.name)}" loading="lazy">` : `<div class="ph"><div><b>${esc(it.name.split(" ")[0])}</b>${esc(C.photoSoon)}</div></div>`}
+          ${picHTML(it)}
           ${badge}
         </div>
         <div class="body">
@@ -303,6 +333,7 @@ function renderGrid() {
           ${it.perk && !it.sold && !it.reserved ? `<p class="perk">🎁 ${esc(it.perk)}</p>` : ""}
           <div class="actions"></div>
         </div>`;
+      wireGallery(card);
       const act = card.querySelector(".actions");
       if (it.sold) {
         act.innerHTML = `<button class="add" disabled>${esc(C.soldButton)}</button>`;
