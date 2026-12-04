@@ -413,7 +413,7 @@ window.SALE = {
       "img": "img/mhrise.jpg",
       "img2": "img/mhrise-2.jpg",
       "perk": "",
-      "desc": "Capcom's fast, free-flowing Monster Hunter built for the Switch: Wirebug movement, Palamute riding and online co-op hunts for up to 4. Physical game cartridge with case.",
+      "desc": "Sometimes, after too much coffee, you need to slay some monsters.",
       "cond": "Works perfectly. Comes with the original case.",
       "hidden": false,
       "reserved": false
