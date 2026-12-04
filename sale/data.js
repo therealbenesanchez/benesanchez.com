@@ -325,7 +325,7 @@ window.SALE = {
       "cond": "Great condition",
       "glass": false,
       "hidden": false,
-      "reserved": false
+      "reserved": true
     },
     {
       "id": "mhrise",
@@ -357,7 +357,7 @@ window.SALE = {
       "cond": "Pickup only. Buyer arranges Lalamove (MPV/van).",
       "glass": false,
       "hidden": false,
-      "reserved": false
+      "reserved": true
     },
     {
       "id": "table",
