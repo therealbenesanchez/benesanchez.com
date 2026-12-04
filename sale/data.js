@@ -380,7 +380,7 @@ window.SALE = {
       "img2": "img/dishes-2.jpg",
       "img3": "img/dishes-3.jpg",
       "perk": "",
-      "desc": "Hand-glazed vintage Japanese dishes in blue and white, in a mix of shallow dishes, deeper bowls and an oval plate. Lovely for pastries (I used them for madeleines), snacks or small plates.",
+      "desc": "Nine matching hand-glazed vintage Japanese dishes in blue and white. Lovely for pastries (I used them for madeleines), snacks or small plates.",
       "cond": "Vintage, in good condition for its age.",
       "hidden": false,
       "reserved": false
