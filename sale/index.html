@@ -440,7 +440,7 @@ renderFilters(); renderGrid(); renderBar();
    reserved lines like "2 × Fellow Stagg EKG (original) — ₱9,500" for rows marked New or
    Confirmed, with no buyer names. Each reserved unit comes off the item's qty; when none
    are left the item shows as Reserved. If the feed can't load, data.js alone decides. */
-const RESERVED_FEED = "https://docs.google.com/spreadsheets/d/1NRIM-HGdbRTfZeBPahI9hqpC_xS2CkofYX9oTnL0W00/pub?gid=777001&single=true&output=csv";
+const RESERVED_FEED = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTDlzu41XYJD3aGss19xUAWNyzNyj_LKT4TTFwuMTkW1DzU2ID5uL4V0nc3NTAIPZPUHeiDuwKvsLH8/pub?gid=777001&single=true&output=csv";
 fetch(RESERVED_FEED + "&t=" + Date.now(), { cache: "no-store" })
   .then(r => r.ok ? r.text() : "")
   .then(text => {
