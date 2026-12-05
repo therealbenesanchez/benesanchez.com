@@ -9,9 +9,9 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#4A2C1A">
-<meta name="description" content="Pre-loved coffee gear from a Philippine National Brewers Cup Champion\'s bar. Reserve online, then Grab, Lalamove or pick up.">
+<meta name="description" content="Pre-loved coffee gear from a Philippine National Brewers Cup Champion's bar: kettles, scales, drippers, cups, plus a few other things. Reserve online, then Grab, Lalamove or pick up.">
 <meta property="og:title" content="Gear Sale · Bene Sanchez">
-<meta property="og:description" content="Pre-loved coffee gear from a National Brewers Cup Champion's bar. Reserve online, then Grab, Lalamove or pick up.">
+<meta property="og:description" content="Pre-loved coffee gear from a Philippine National Brewers Cup Champion's bar: kettles, scales, drippers, cups, plus a few other things. Reserve online, then Grab, Lalamove or pick up.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
@@ -327,7 +327,7 @@ function renderGrid() {
           <span class="cat">${esc(it.cat)}</span>
           <h2>${esc(it.name)}</h2>
           <div class="price"><b>${peso(it.price)}</b>${it.qty > 1 ? `<span>${esc(C.each)}</span>` : ""}</div>
-          ${it.bundle ? `<div class="bundle">${esc(fill(C.bundle, { n: it.bundle.qty, price: peso(it.bundle.price) }))}</div>` : ""}
+          ${it.bundle && !it.sold && !it.reserved ? `<div class="bundle">${esc(fill(C.bundle, { n: it.bundle.qty, price: peso(it.bundle.price) }))}</div>` : ""}
           <p class="desc">${esc(it.desc)}</p>
           <p class="cond"><b>${esc(C.conditionLabel)}</b> ${esc(it.cond)}</p>
           ${it.perk && !it.sold && !it.reserved ? `<p class="perk">🎁 ${esc(it.perk)}</p>` : ""}
@@ -436,27 +436,46 @@ document.getElementById("send").onclick = async () => {
 
 renderFilters(); renderGrid(); renderBar();
 
-/* Live reservations: the "Public" tab of the Reservations sheet (published as CSV) lists
-   reserved lines like "2 × Fellow Stagg EKG (original) — ₱9,500" for rows marked New or
-   Confirmed, with no buyer names. Each reserved unit comes off the item's qty; when none
-   are left the item shows as Reserved. If the feed can't load, data.js alone decides. */
-const RESERVED_FEED = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTDlzu41XYJD3aGss19xUAWNyzNyj_LKT4TTFwuMTkW1DzU2ID5uL4V0nc3NTAIPZPUHeiDuwKvsLH8/pub?gid=777001&single=true&output=csv";
-fetch(RESERVED_FEED + "&t=" + Date.now(), { cache: "no-store" })
+/* Live stock from the sheet. The "Public" tab of the Reservations sheet (published as CSV) has one
+   row per buyer line, with no names: column A is "Sold" (Paid / Handed over) or "Reserved"
+   (New / Confirmed), column B the items, e.g. "2 × Fellow Stagg EKG (original) — ₱9,500".
+   data.js keeps the full starting stock; sold and reserved units come off qty here. When every
+   unit is sold the card shows Sold; when the rest are held it shows Reserved. A bundle drops once
+   the full set is no longer available. If the feed can't load, data.js alone decides. */
+const STOCK_FEED = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTDlzu41XYJD3aGss19xUAWNyzNyj_LKT4TTFwuMTkW1DzU2ID5uL4V0nc3NTAIPZPUHeiDuwKvsLH8/pub?gid=777001&single=true&output=csv";
+function parseCSV(text) {
+  const rows = []; let row = [], cell = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += c; }
+    else if (c === '"') q = true;
+    else if (c === ",") { row.push(cell); cell = ""; }
+    else if (c === "\n" || c === "\r") { if (c === "\r" && text[i + 1] === "\n") i++; row.push(cell); rows.push(row); row = []; cell = ""; }
+    else cell += c;
+  }
+  if (cell || row.length) { row.push(cell); rows.push(row); }
+  return rows;
+}
+fetch(STOCK_FEED + "&t=" + Date.now(), { cache: "no-store" })
   .then(r => r.ok ? r.text() : "")
   .then(text => {
-    const held = {};
-    for (const m of text.matchAll(/(\d+)\s*×\s*(.+?)\s*—\s*₱/g)) {
-      const name = m[2].replace(/^"+/, "").trim();
-      const it = ITEMS.find(i => i.name === name);
-      if (it) held[it.id] = (held[it.id] || 0) + Number(m[1]);
+    const sold = {}, held = {};
+    for (const [kind, items] of parseCSV(text)) {
+      const bucket = kind === "Sold" ? sold : kind === "Reserved" ? held : null;
+      if (!bucket || !items) continue;
+      for (const m of items.matchAll(/(\d+)\s*×\s*(.+?)\s*—\s*₱/g)) {
+        const it = ITEMS.find(i => i.name === m[2].trim());
+        if (it) bucket[it.id] = (bucket[it.id] || 0) + Number(m[1]);
+      }
     }
     let changed = false;
     for (const it of ITEMS) {
-      const n = held[it.id];
-      if (!n || it.sold || it.reserved) continue;
+      const s = sold[it.id] || 0, h = held[it.id] || 0;
+      if (!(s + h) || it.sold || it.reserved) continue;
       changed = true;
-      if (n >= it.qty) { it.reserved = true; delete cart[it.id]; continue; }
-      it.qty -= n;
+      if (s >= it.qty) { it.sold = true; delete cart[it.id]; continue; }
+      if (s + h >= it.qty) { it.reserved = true; delete cart[it.id]; continue; }
+      it.qty -= s + h;
       if (it.bundle && it.bundle.qty > it.qty) it.bundle = null;
       if (cart[it.id] > it.qty) cart[it.id] = it.qty;
     }

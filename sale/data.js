@@ -161,15 +161,18 @@ window.SALE = {
       "cond": "Fairly used with visible wear. Heats accurately and works fine.",
       "glass": false,
       "hidden": false,
-      "reserved": true
+      "reserved": false
     },
     {
       "id": "mk",
       "cat": "Cups & servers",
       "name": "MK Studio Mix Wave S sensory cup (orange)",
       "price": 2500,
-      "qty": 2,
-      "bundle": null,
+      "qty": 3,
+      "bundle": {
+        "qty": 3,
+        "price": 7000
+      },
       "sold": false,
       "img": "img/mk.jpg",
       "img2": "img/mk-2.jpg",
@@ -229,10 +232,10 @@ window.SALE = {
       "img": "img/switchc.jpg",
       "img2": "img/switchc-2.jpg",
       "img3": "img/switchc-3.jpg",
-      "perk": "Free dirty latte glass with each Switch while 2 last. Tall and clear, so the espresso-over-milk layers show. Great for iced pour-overs too.",
+      "perk": "",
       "desc": "Close the valve to steep and open it to drain, or brew it like a regular V60. Size 02 ceramic, made in Japan.",
       "cond": "Great condition, no chips",
-      "glass": true,
+      "glass": false,
       "hidden": false,
       "reserved": false
     },
@@ -250,7 +253,7 @@ window.SALE = {
       "cond": "Great condition, no chips",
       "glass": true,
       "hidden": false,
-      "reserved": true
+      "reserved": false
     },
     {
       "id": "neo",
@@ -345,8 +348,11 @@ window.SALE = {
       "cat": "Cups & servers",
       "name": "ACME Tajimi cup, 300ml",
       "price": 1100,
-      "qty": 1,
-      "bundle": null,
+      "qty": 2,
+      "bundle": {
+        "qty": 2,
+        "price": 2000
+      },
       "sold": false,
       "img": "img/tajimi.jpg",
       "img2": "img/tajimi-2.jpg",
@@ -393,7 +399,7 @@ window.SALE = {
       "cond": "Great condition",
       "glass": false,
       "hidden": false,
-      "reserved": true
+      "reserved": false
     },
     {
       "id": "mhrise",
@@ -426,7 +432,7 @@ window.SALE = {
       "cond": "Pickup only. Buyer arranges Lalamove (MPV/van).",
       "glass": false,
       "hidden": false,
-      "reserved": true
+      "reserved": false
     },
     {
       "id": "table",
