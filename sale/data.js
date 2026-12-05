@@ -161,7 +161,7 @@ window.SALE = {
       "cond": "Fairly used with visible wear. Heats accurately and works fine.",
       "glass": false,
       "hidden": false,
-      "reserved": false
+      "reserved": true
     },
     {
       "id": "mk",
@@ -341,7 +341,7 @@ window.SALE = {
       "cond": "Great condition",
       "glass": false,
       "hidden": false,
-      "reserved": false
+      "reserved": true
     },
     {
       "id": "tajimi",
