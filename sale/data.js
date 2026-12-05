@@ -168,11 +168,8 @@ window.SALE = {
       "cat": "Cups & servers",
       "name": "MK Studio Mix Wave S sensory cup (orange)",
       "price": 2500,
-      "qty": 3,
-      "bundle": {
-        "qty": 3,
-        "price": 7000
-      },
+      "qty": 2,
+      "bundle": null,
       "sold": false,
       "img": "img/mk.jpg",
       "img2": "img/mk-2.jpg",
@@ -334,25 +331,22 @@ window.SALE = {
       "price": 1500,
       "qty": 1,
       "bundle": null,
-      "sold": false,
+      "sold": true,
       "img": "img/icosa.jpg",
       "perk": "",
       "desc": "Glass server with ICOSA's wave walls and a decanter shape that swirls and aerates as you serve. Often used in competition routines.",
       "cond": "Great condition",
       "glass": false,
       "hidden": false,
-      "reserved": true
+      "reserved": false
     },
     {
       "id": "tajimi",
       "cat": "Cups & servers",
       "name": "ACME Tajimi cup, 300ml",
       "price": 1100,
-      "qty": 2,
-      "bundle": {
-        "qty": 2,
-        "price": 2000
-      },
+      "qty": 1,
+      "bundle": null,
       "sold": false,
       "img": "img/tajimi.jpg",
       "img2": "img/tajimi-2.jpg",
