@@ -435,6 +435,34 @@ document.getElementById("send").onclick = async () => {
 };
 
 renderFilters(); renderGrid(); renderBar();
+
+/* Live reservations: the "Public" tab of the Reservations sheet (published as CSV) lists
+   reserved lines like "2 × Fellow Stagg EKG (original) — ₱9,500" for rows marked New or
+   Confirmed, with no buyer names. Each reserved unit comes off the item's qty; when none
+   are left the item shows as Reserved. If the feed can't load, data.js alone decides. */
+const RESERVED_FEED = "https://docs.google.com/spreadsheets/d/1NRIM-HGdbRTfZeBPahI9hqpC_xS2CkofYX9oTnL0W00/pub?gid=777001&single=true&output=csv";
+fetch(RESERVED_FEED + "&t=" + Date.now(), { cache: "no-store" })
+  .then(r => r.ok ? r.text() : "")
+  .then(text => {
+    const held = {};
+    for (const m of text.matchAll(/(\d+)\s*×\s*(.+?)\s*—\s*₱/g)) {
+      const name = m[2].replace(/^"+/, "").trim();
+      const it = ITEMS.find(i => i.name === name);
+      if (it) held[it.id] = (held[it.id] || 0) + Number(m[1]);
+    }
+    let changed = false;
+    for (const it of ITEMS) {
+      const n = held[it.id];
+      if (!n || it.sold || it.reserved) continue;
+      changed = true;
+      if (n >= it.qty) { it.reserved = true; delete cart[it.id]; continue; }
+      it.qty -= n;
+      if (it.bundle && it.bundle.qty > it.qty) it.bundle = null;
+      if (cart[it.id] > it.qty) cart[it.id] = it.qty;
+    }
+    if (changed) { renderGrid(); renderBar(); }
+  })
+  .catch(() => {});
 </script>
 </body>
 </html>
