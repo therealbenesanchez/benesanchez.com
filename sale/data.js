@@ -392,7 +392,7 @@ window.SALE = {
       "price": 700,
       "qty": 1,
       "bundle": null,
-      "sold": false,
+      "sold": true,
       "img": "",
       "perk": "",
       "desc": "The cups used in Tim Wendelboe's cafe. The Split Cup is designed for coffees with intense fruity and floral aromas and bright acidity.",
