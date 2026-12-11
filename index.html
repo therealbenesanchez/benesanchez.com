@@ -104,6 +104,8 @@ h1 { font-weight: 400; font-size: clamp(44px, 7.5vw, 96px); line-height: .95; le
 .btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
 footer { padding: 0 clamp(16px, 5vw, 48px) 32px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+footer .sale-link { color: #7a1f23; font-weight: 600; text-decoration: none; border-bottom: 1px solid currentColor; margin-left: 12px; }
+footer .sale-link:hover { opacity: .75; }
 
 @media (max-width: 560px) {
   .btn { min-width: 0; width: 100%; }
@@ -148,7 +150,7 @@ footer { padding: 0 clamp(16px, 5vw, 48px) 32px; font-size: 12px; letter-spacing
   </nav>
 </main>
 
-<footer>© Bene Sanchez</footer>
+<footer>© Bene Sanchez <a class="sale-link" href="/sale/">Gear sale →</a></footer>
 
 <div class="scrim" id="scrim" hidden></div>
 <div class="sheet" id="bio" role="dialog" aria-modal="true" aria-labelledby="bioTitle" hidden>
