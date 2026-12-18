@@ -430,7 +430,7 @@ window.SALE = {
       "img2": "img/sofa-2.jpg",
       "img3": "img/sofa-3.jpg",
       "perk": "",
-      "desc": "Compact green sofa. Fits a condo, studio or café corner.",
+      "desc": "Compact green sofa. Fits a condo, studio or café corner. 26 in H × 46 in W × 24.5 in D (about 66 × 117 × 62 cm).",
       "cond": "Pickup only. Buyer arranges Lalamove (MPV/van).",
       "glass": false,
       "hidden": false,
