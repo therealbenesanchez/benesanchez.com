@@ -2,7 +2,7 @@
    Placeholders in {curly braces} are filled in automatically. Keep them. */
 window.SALE = {
   "discount": {
-    "minItems": 5,
+    "minItems": 0,
     "percent": 10
   },
   "copy": {
